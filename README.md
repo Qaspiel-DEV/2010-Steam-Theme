@@ -14,7 +14,13 @@ The Library (game list, game pages, Recent News, Friends and Achievements boxes,
 
 ## Updates
 
-The installer registers the theme with Millennium. After that, updates arrive through Millennium itself (Steam Settings > Millennium > Updates), so you never need to run the installer again.
+The theme is a normal Millennium theme (`metadata.json` and the `github` entry in `skin.json` point to this repository), so once it is listed in Millennium's community store, updates arrive through Millennium itself (Steam Settings > Millennium > Updates).
+
+Until then, and in addition, the installer can set up a small sign-in updater (an option on the Options page, on by default). At every Windows sign-in it compares the installed version with this repository and downloads new files if there are any, so you never need to run the installer again. Run `2010-Steam-Theme-Setup.exe /uninstall /S` to remove the theme and the updater.
+
+## Building the installer
+
+`installer\build.ps1` packs the committed theme into `installer\out\2010-Steam-Theme-Setup.exe` (needs only the .NET Framework compiler that ships with Windows). Silent switches: `/S`, `/steam=<folder>`, `/2015`, `/nobase`, `/noupdater`.
 
 ## Changing options later
 
@@ -33,3 +39,4 @@ Copy this folder to `<Steam>\millennium\themes\2010-Steam-Theme`, then pick it i
 
 - Based on [Classic Steam Library](https://github.com/eyedine2/Classic-Steam-Library) by naii_ (eyedine2).
 - Steam and the Steam logo, the 2010 and 2014 client artwork and layouts are the property of Valve Corporation. This project is not affiliated with or endorsed by Valve. Valve artwork is included only to recreate the old look and will be removed on request.
+

@@ -6,7 +6,7 @@ New-Item $out -ItemType Directory -Force | Out-Null
 
 # theme payload = exactly what is committed
 if (Test-Path "$out\theme.zip") { Remove-Item "$out\theme.zip" -Force }
-git -C $repo archive --format=zip -o "$out\theme.zip" HEAD -- . ':!installer'
+git -C $repo archive --format=zip -o "$out\theme.zip" HEAD -- . ':!installer' ':!docs'
 (git -C $repo rev-parse HEAD).Trim() | Set-Content "$out\commit.txt" -Encoding ASCII -NoNewline
 
 # icon (PNG inside an ICO container): black tile with a white ring and piston
@@ -25,8 +25,12 @@ $bw.Write($png); $bw.Close()
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 & $csc /nologo /target:winexe /optimize+ /out:"$out\2010-Steam-Theme-Setup.exe" /win32icon:"$out\icon.ico" `
   /resource:"$out\theme.zip,theme.zip" /resource:"$out\commit.txt,commit.txt" `
+  /resource:"$here\assets\steam2_2010.ico,asset.steam2_2010.ico" /resource:"$here\assets\steam_tray_2010_padded.ico,asset.steam_tray_2010_padded.ico" `
+  /resource:"$here\assets\steam_tray_16_2010.tga,asset.steam_tray_16_2010.tga" /resource:"$here\assets\steam_tray_48_2010.tga,asset.steam_tray_48_2010.tga" `
   /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Web.Extensions.dll `
-  "$here\Setup.cs"
+  "$here\Setup.cs" "$here\Icons.cs"
 if ($LASTEXITCODE -ne 0) { throw "compile failed" }
 Get-Item "$out\2010-Steam-Theme-Setup.exe" | Select Name,Length
+
+
 

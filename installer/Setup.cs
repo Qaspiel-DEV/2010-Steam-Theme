@@ -28,13 +28,16 @@ static class App
     {
         ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072 | SecurityProtocolType.Tls;
         Options o = new Options();
-        bool silent = false, update = false, uninstall = false;
+        bool silent = false, update = false, uninstall = false, background = false;
         foreach (string a0 in args)
         {
             string a = a0.Trim();
             string l = a.ToLowerInvariant();
             if (l == "/s" || l == "/silent") silent = true;
             else if (l == "/update") update = true;
+            else if (l == "/background") background = true;
+            else if (l == "/noicons") o.Icons = false;
+            else if (l == "/nobackground") o.NoBackground = true;
             else if (l == "/uninstall") uninstall = true;
             else if (l == "/2015") o.Blue2015 = true;
             else if (l == "/nobase") o.ColourBase = false;
@@ -44,6 +47,7 @@ static class App
         }
         if (string.IsNullOrEmpty(o.SteamPath)) o.SteamPath = Core.FindSteam();
 
+        if (background) return Core.Background(o.SteamPath);
         if (update) return Core.Update(o.SteamPath) ? 0 : 1;
         if (uninstall && silent) { try { Core.Uninstall(o.SteamPath, delegate(string s) { }); return 0; } catch { return 1; } }
         if (silent)
@@ -67,6 +71,8 @@ class Options
     public bool ColourBase = true;
     public bool AutoUpdate = true;
     public bool StartSteam = true;
+    public bool Icons = true;
+    public bool NoBackground = false;   // test switch: do not save settings, sign-in entry or start the helper
 }
 
 static class Core
@@ -249,7 +255,7 @@ static class Core
         Directory.CreateDirectory(Path.GetDirectoryName(exe));
         string me = Assembly.GetExecutingAssembly().Location;
         if (!string.Equals(Path.GetFullPath(me), Path.GetFullPath(exe), StringComparison.OrdinalIgnoreCase)) File.Copy(me, exe, true);
-        run.SetValue(App.TaskName, "\"" + exe + "\" /update");
+        run.SetValue(App.TaskName, "\"" + exe + "\" /background");
         run.Close();
     }
 
@@ -276,15 +282,49 @@ static class Core
         WriteMetadata(dir, commit);
         prog(80, "Applying your options...");
         EditConfig(steam, o, true);
-        prog(90, o.AutoUpdate ? "Setting up automatic updates..." : "Finishing...");
-        try { SetUpdaterTask(o.AutoUpdate); } catch (Exception e) { Log("updater task: " + e.Message); }
+        if (o.Icons)
+        {
+            prog(84, "Applying the 2010 Steam icons...");
+            try { Icons.Pass(steam, true); Icons.FixShortcuts(steam); } catch (Exception e) { Log("icons: " + e.Message); }
+        }
+        if (o.NoBackground) { prog(100, "Completed"); return; }
+        prog(92, "Saving settings...");
+        Dictionary<string, string> kv = new Dictionary<string, string>();
+        kv["steam"] = steam; kv["updates"] = o.AutoUpdate ? "1" : "0"; kv["icons"] = o.Icons ? "1" : "0";
+        try { Settings.Save(kv); } catch (Exception e) { Log("settings: " + e.Message); }
+        try { SetUpdaterTask(o.AutoUpdate || o.Icons); if (o.AutoUpdate || o.Icons) StartBackground(); } catch (Exception e) { Log("background helper: " + e.Message); }
         prog(100, "Completed");
         Log("install done, commit " + commit);
+    }
+
+    static void StartBackground()
+    {
+        string exe = InstalledExe();
+        if (File.Exists(exe)) { ProcessStartInfo psi = new ProcessStartInfo(exe, "/background"); psi.CreateNoWindow = true; psi.UseShellExecute = false; Process.Start(psi); }
+    }
+
+    // sign-in helper: one update check, then (if chosen) keeps the 2010 icons in place for as long as Windows is running
+    public static int Background(string steam)
+    {
+        string sp = Settings.Get("steam", "");
+        if (!string.IsNullOrEmpty(sp) && File.Exists(Path.Combine(sp, "steam.exe"))) steam = sp;
+        if (string.IsNullOrEmpty(steam)) return 1;
+        if (Settings.Get("updates", true)) Update(steam);
+        if (Settings.Get("icons", true)) Icons.Guard(steam);
+        return 0;
+    }
+
+    static void StopBackground()
+    {
+        int me = Process.GetCurrentProcess().Id;
+        foreach (Process p in Process.GetProcessesByName("2010-Steam-Theme-Setup"))
+            if (p.Id != me) { try { p.Kill(); } catch { } }
     }
 
     public static void Uninstall(string steam, Action<string> say)
     {
         try { SetUpdaterTask(false); } catch { }
+        try { StopBackground(); } catch { }
         if (string.IsNullOrEmpty(steam)) return;
         StopSteam(steam, say);
         string cfg = Path.Combine(steam, "millennium", "config", "config.json");
@@ -296,6 +336,7 @@ static class Core
             if (themes.ContainsKey("activeTheme") && App.ThemeId.Equals(themes["activeTheme"])) themes["activeTheme"] = "__default__";
             File.WriteAllText(cfg, js.Serialize(root), new UTF8Encoding(false));
         }
+        try { Icons.Restore(steam); } catch (Exception e) { Log("restore icons: " + e.Message); }
         string dir = ThemeDir(steam);
         if (Directory.Exists(dir)) Directory.Delete(dir, true);
     }
@@ -343,7 +384,7 @@ class Wizard : Form
     Button back, next, cancel;
     Label lblMill, lblLoc;
     TextBox txtSteam;
-    CheckBox chkAccept, chkBlue, chkBase, chkAuto, chkStart;
+    CheckBox chkAccept, chkBlue, chkBase, chkAuto, chkStart, chkIcons;
     Label status; ProgressBar bar;
     bool installing, done;
     string error;
@@ -425,7 +466,7 @@ class Wizard : Form
         tb.Text = "CREDITS AND NOTICE\r\n\r\n" +
             "The 2010 Steam Theme is based on Classic Steam Library by naii_ (eyedine2) and extends it with the 2010-2014 library layout, store, community and installer.\r\n\r\n" +
             "Steam, the Steam logo and the Steam client interface of 2010 and 2014 (including the colour images, masks, icons and layouts that this theme recreates) are the property of Valve Corporation. This theme is a fan-made restyle. It is not made, endorsed or supported by Valve, and Valve artwork in it is used only to recreate the old look and will be removed on request.\r\n\r\n" +
-            "The theme only changes how Steam looks. It does not touch your games, accounts or Steam files outside Millennium's theme folder. It is provided as is, without any warranty. Steam updates can break parts of it until the theme is updated.\r\n\r\n" +
+            "The theme only changes how Steam looks. It does not touch your games or accounts. Its files live in Millennium's theme folder. If you choose the 2010 Steam icons, setup also replaces the icon images inside steam.exe and Steam's web helper (same file size, a .backup copy is kept) and Steam's tray icon files. It is provided as is, without any warranty. Steam updates can break parts of it until the theme is updated.\r\n\r\n" +
             "Source and updates: github.com/" + App.Owner + "/" + App.Repo;
         p.Controls.Add(tb);
         chkAccept = Chk(p, "I &understand and accept this notice", 20, 204, W - 40, false);
@@ -456,7 +497,8 @@ class Wizard : Form
         chkBlue = Chk(p, "Use the bluer 2015 colours instead of the 2013 greys", 30, 50, W - 60, o.Blue2015);
         chkBase = Chk(p, "Show the coloured base behind the game page art (as in 2010)", 30, 76, W - 60, o.ColourBase);
         chkAuto = Chk(p, "Keep the theme up to date automatically (checks GitHub when you sign in to Windows)", 30, 102, W - 60, o.AutoUpdate);
-        Lbl(p, "Game icons in the left list and on the game page follow Steam's own setting: Steam Settings > Library > Show game icons in the left column.\r\n\r\nSetup will close Steam if it is running.", 30, 136, W - 60, 70);
+        chkIcons = Chk(p, "Use the 2010 Steam icons (taskbar, title bar, Alt+Tab, tray)", 30, 128, W - 60, o.Icons);
+        Lbl(p, "The icons are written into steam.exe and Steam's web helper without changing their size (backups are kept as .backup), and a small helper keeps them in place after Steam updates. Game icons in the left list follow Steam's own setting: Settings > Library > Show game icons in the left column.\r\n\r\nSetup will close Steam if it is running.", 30, 156, W - 60, 100);
 
         // 4 installing
         p = NewPage(); pages[4] = p;
@@ -468,7 +510,7 @@ class Wizard : Form
         Lbl(p, "", 20, 16, W - 40, 20).Name = "finTitle";
         Label fin = Lbl(p, "", 20, 16, W - 40, 130); fin.Name = "finText";
         chkStart = Chk(p, "Start Steam now", 20, 160, W - 40, o.StartSteam);
-        Lbl(p, "To change options later, open Steam and go to Settings > Millennium > Themes. Choose the cog next to \"" + App.Title + "\" to switch the 2015 colours and the colour base on or off. Updates arrive through Millennium (Settings > Millennium > Updates) or automatically at sign-in if you left that option ticked.", 20, 188, W - 40, 80).Name = "finRemind";
+        Lbl(p, "To change options later, open Steam and go to Settings > Millennium > Themes. Choose the cog next to \"" + App.Title + "\" to switch the 2015 colours and the colour base on or off. Updates arrive through Millennium (Settings > Millennium > Updates) or automatically at sign-in if you left that option ticked. To go back to Steam's own icons or stop the helper, run this setup again and untick the option.", 20, 188, W - 40, 80).Name = "finRemind";
     }
 
     void CheckLocation()
@@ -535,7 +577,7 @@ class Wizard : Form
             if (error == null && chkStart.Checked) { try { Process.Start(Path.Combine(o.SteamPath, "steam.exe")); } catch { } }
             Close(); return;
         }
-        if (page == 3) { o.Blue2015 = chkBlue.Checked; o.ColourBase = chkBase.Checked; o.AutoUpdate = chkAuto.Checked; }
+        if (page == 3) { o.Blue2015 = chkBlue.Checked; o.ColourBase = chkBase.Checked; o.AutoUpdate = chkAuto.Checked; o.Icons = chkIcons.Checked; }
         Go(page + 1);
     }
 

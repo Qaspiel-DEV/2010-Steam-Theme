@@ -44,6 +44,7 @@ Steam Settings > Millennium > Themes > 2010 Steam Theme (the cog next to the the
 
 - **2015 Theme**: the bluer 2015 colours instead of the 2013 greys.
 - **Game page colour base**: the dark coloured layer behind the game page art.
+- **2010 Steam icons** (installer option): the taskbar, title bar, Alt+Tab and tray icons. Setup writes them into `steam.exe` and Steam's web helper without changing their size (a `.backup` copy is kept) and a small background helper re-applies them after Steam updates. To go back, run the setup again and untick the option, or run it with `/uninstall /S`.
 
 Game icons in the left list and on the game page follow Steam's own setting: Steam Settings > Library > Show game icons in the left column.
 
@@ -55,6 +56,7 @@ Copy this folder to `<Steam>\millennium\themes\2010-Steam-Theme`, then pick it i
 
 - Based on [Classic Steam Library](https://github.com/eyedine2/Classic-Steam-Library) by naii_ (eyedine2).
 - Steam and the Steam logo, the 2010 and 2014 client artwork and layouts are the property of Valve Corporation. This project is not affiliated with or endorsed by Valve. Valve artwork is included only to recreate the old look and will be removed on request.
+
 
 
 

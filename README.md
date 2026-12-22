@@ -12,6 +12,12 @@ The Library (game list, game pages, Recent News, Friends and Achievements boxes,
 2. Download `2010-Steam-Theme-Setup.exe` from the [latest release](https://github.com/Qaspiel-DEV/2010-Steam-Theme/releases/latest) and run it.
 3. Follow the wizard. Steam is restarted at the end if you choose so.
 
+Windows SmartScreen may warn about the downloaded setup because it is not code-signed (click More info, then Run anyway). To avoid the warning, open PowerShell and run:
+
+```powershell
+irm https://raw.githubusercontent.com/Qaspiel-DEV/2010-Steam-Theme/main/installer/install.ps1 | iex
+```
+
 ## Updates
 
 The theme is a normal Millennium theme (`metadata.json` and the `github` entry in `skin.json` point to this repository), so once it is listed in Millennium's community store, updates arrive through Millennium itself (Steam Settings > Millennium > Updates).
@@ -39,4 +45,5 @@ Copy this folder to `<Steam>\millennium\themes\2010-Steam-Theme`, then pick it i
 
 - Based on [Classic Steam Library](https://github.com/eyedine2/Classic-Steam-Library) by naii_ (eyedine2).
 - Steam and the Steam logo, the 2010 and 2014 client artwork and layouts are the property of Valve Corporation. This project is not affiliated with or endorsed by Valve. Valve artwork is included only to recreate the old look and will be removed on request.
+
 

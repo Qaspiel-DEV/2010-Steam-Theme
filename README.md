@@ -4,8 +4,6 @@ Steam as it looked from 2010 to 2014, rebuilt on top of today's Steam client wit
 
 The Library (game list, game pages, Recent News, Friends and Achievements boxes, SHOW menu, Grid and List views), the Store, the Community pages and the web toolbar are restyled to match the "A Brand New Steam" client and its 2014 successor. Layout, fonts, spacing and colours were measured against Valve's own screenshots.
 
-![preview](preview.png)
-
 ## Screenshots
 
 ![Cyberpunk 2077](docs/screenshots/library-red.png)
@@ -57,6 +55,7 @@ Copy this folder to `<Steam>\millennium\themes\2010-Steam-Theme`, then pick it i
 
 - Based on [Classic Steam Library](https://github.com/eyedine2/Classic-Steam-Library) by naii_ (eyedine2).
 - Steam and the Steam logo, the 2010 and 2014 client artwork and layouts are the property of Valve Corporation. This project is not affiliated with or endorsed by Valve. Valve artwork is included only to recreate the old look and will be removed on request.
+
 
 
 

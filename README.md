@@ -6,29 +6,16 @@ The Library (game list, game pages, Recent News, Friends and Achievements boxes,
 
 ![preview](preview.png)
 
-## A tour
+## Screenshots
 
-**An accent colour for every game.** As in the 2010 client, each game page is tinted red, green or blue, picked from the strongest colour in that game's art. Headings, links and the coloured base behind the art all follow it.
-
-| Red (Cyberpunk 2077) | Green (Portal 2) | Blue (Skyrim) |
-|---|---|---|
-| ![red](docs/screenshots/library-red.png) | ![green](docs/screenshots/library-green.png) | ![blue](docs/screenshots/library-blue.png) |
-
-**The game page, box by box.** Friends ("You have 3 Friends who play...", with friends who wishlist the game on their own line), Achievements (Most Recent, locked icons and the grey +N tile), Workshop, Screenshots and Recent News with Read More and View All News. Spacing, fonts and button sizes were measured against Valve's own "A Brand New Steam" screenshots.
-
-| Achievements and Workshop | Recent News |
-|---|---|
-| ![achievements](docs/screenshots/achievements.png) | ![news](docs/screenshots/recent-news.png) |
-
-**The game list.** SHOW > Recently Played groups games into TODAY, THIS WEEK, THIS MONTH, THIS YEAR and one group per earlier year. Rows are 18 pixels apart with 12 pixel text, like the 2010 list. Grid and List views, with the zoom slider, are back.
-
-![grid](docs/screenshots/grid.png)
-
-**Store and Community.** Both are restyled to the 2010-2014 look.
-
-| Store | Community |
-|---|---|
-| ![store](docs/screenshots/store.png) | ![community](docs/screenshots/community.png) |
+![Cyberpunk 2077](docs/screenshots/library-red.png)
+![Portal 2](docs/screenshots/library-green.png)
+![Skyrim](docs/screenshots/library-blue.png)
+![Achievements](docs/screenshots/achievements.png)
+![Recent News](docs/screenshots/recent-news.png)
+![Grid view](docs/screenshots/grid.png)
+![Store](docs/screenshots/store.png)
+![Community](docs/screenshots/community.png)
 ## Install
 
 1. Install [Millennium](https://steambrew.app/) and start Steam once.
@@ -70,6 +57,7 @@ Copy this folder to `<Steam>\millennium\themes\2010-Steam-Theme`, then pick it i
 
 - Based on [Classic Steam Library](https://github.com/eyedine2/Classic-Steam-Library) by naii_ (eyedine2).
 - Steam and the Steam logo, the 2010 and 2014 client artwork and layouts are the property of Valve Corporation. This project is not affiliated with or endorsed by Valve. Valve artwork is included only to recreate the old look and will be removed on request.
+
 
 
 

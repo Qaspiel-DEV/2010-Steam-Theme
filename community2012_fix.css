@@ -1,0 +1,82 @@
+/* fixes on top of the archived 2012 stylesheets */
+.responsive_tab_ctn, .sharedfiles_responsive_tab, .apphub_recentFriendsArea, .apphub_friends_who_played_recently_title { display: none !important; }
+html { overflow-x: hidden; }
+.apphub_Card { margin-left: 2px; margin-right: 2px; }
+.forum_topic { position: relative; }
+.forum_topic_overlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 5; }
+.forum_topic_name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apphub_HeaderTop, .apphub_sectionTabsHR { margin-left: auto; margin-right: auto; }
+body.hub12flat .sectionTabs, body.hub12flat #ig_bottom .sectionTabs { position: relative !important; top: 0 !important; }
+body.hub12flat .responsive_page_template_content { padding-top: 0 !important; }
+.apphub_HomeHeaderContent, .apphub_HomeHeader { margin-left: auto; margin-right: auto; }
+.apphub_StoreInfoHeader { margin: 0 auto; }
+body { background-position: 0 0 !important; }
+.apphub_sectionTabs a.apphub_sectionTab, .apphub_sectionTabs .apphub_sectionTabActive { position: relative; top: 5px; }
+.inlibrary { display: none !important; }
+.forum_op:hover .forum_comment_action_trigger, .commentthread_comment:hover .forum_comment_action_trigger { visibility: visible; }
+.forum_comment_action_menu > .forum_comment_action.reply, .forum_comment_action_menu > .forum_comment_action.award { display: block; }
+footer#footer { display: none !important; }
+.forum_pagesize_options .commentthread_pagination_link { margin: 0 4px; }
+input.discussionSearchText { position: absolute !important; border: none !important; outline: none !important; background: transparent !important; top: 13px !important; left: 12px !important; width: 244px !important; height: 20px !important; box-shadow: none !important; }
+.responsive_page_frame #footer, .responsive_page_frame footer, .responsive_optin_link { display: none !important; }
+body #hub12footer { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; text-align: left; width: 958px !important; height: 94px !important; font-size: 10px !important; color: #777777 !important; border: 0; margin: 0 auto !important; padding: 6px 0 0 0 !important; background: url('https://millennium.host/v1/themes/2010-Steam-Theme/img2011/hub12/skin_1/footerBG.gif') no-repeat !important; }
+#hub12footer .footer_content { width: 958px; margin: 0 auto; position: relative; height: 94px; padding: 0 !important; }
+#hub12ftr { margin-top: 10px; }
+#ig_bottom, .responsive_page_template_content, .sharedfiles_item_page_header + div, #profileBlock { display: flow-root; }
+#hub12footer #footerLogo { left: 0 !important; }
+.browseAppDetails .customBrowseDesc { float: none !important; margin: 0 50px 0 auto !important; }
+.browseAppDetails .customBrowseLink { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.browseAppDetails .customBrowseDescContainer { position: relative; }
+.browseAppDetails .customBrowseDesc { position: relative; z-index: 2; }
+/* post actions popup (tooltip.js clones the menu into body) */
+body > div.forum_comment_action_menu { background: #172436 !important; padding: 2px !important; border: 1px solid #000 !important; box-shadow: 0 0 6px rgba(0,0,0,.6); color: #c6d4df !important; width: auto !important; min-width: 170px; }
+.forum_comment_action_menu .forum_comment_action_menu { display: flex !important; flex-direction: column; background: none !important; padding: 0 !important; width: auto !important; height: auto !important; }
+.forum_comment_action_menu a.forum_comment_action { display: flex !important; align-items: center; width: auto !important; height: 28px !important; line-height: 28px !important; padding: 0 10px 0 6px; margin: 0 0 2px 0 !important; text-align: left; white-space: nowrap; color: #c6d4df !important; background: rgba(0,0,0,0.25); border-radius: 2px; text-decoration: none; }
+.forum_comment_action_menu a.forum_comment_action:hover { background: #3d5a80; color: #fff !important; }
+.forum_comment_action_menu a.forum_comment_action img { width: 16px; height: 16px; margin: 0 8px 0 0; vertical-align: middle; }
+.forum_comment_action_menu a.forum_comment_action .non_breaking_space { display: none; }
+.forum_comment_action_menu a.forum_comment_action .playername { margin-left: 4px; }
+.apphub_sectionTab span, .apphub_sectionTab.active span, .apphub_sectionTab:hover span { background: none !important; }
+/* --- tab layout fixes: filter bar search, learnMore buttons, card row fit --- */
+.responsive_menu_only { display: none !important; }
+.apphub_SectionFilter > .responsive_local_menu:not(.apphub_UploadImageLink) { position: absolute !important; top: 7px; right: 6px; width: 258px; height: 34px; margin: 0; padding: 0; }
+.apphub_SectionFilter .localmenu_subarea { margin: 0; padding: 0; }
+.apphub_SectionFilter .appHubSearchContainer { position: relative; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; width: 258px !important; height: 34px; outline: none !important; box-sizing: border-box; }
+.apphub_SectionFilter .appHubSearchTextForm { float: none; margin: 0; padding: 0; }
+.apphub_SectionFilter .appHubSearchTextInput { position: absolute; left: 8px; top: 3px; box-sizing: content-box; outline: none; }
+.apphub_SectionFilter .appHubSearchTextForm img { position: absolute; left: 224px; top: 6px; width: 23px; height: 18px; cursor: pointer; }
+.apphub_SectionFilter > .apphub_UploadImageLink { position: absolute !important; top: 8px; right: 272px; margin: 0; }
+.apphub_SectionFilter > .apphub_UploadImageLink a.btn_medium { height: 30px; line-height: 30px; }
+.apphub_SectionFilter .learnMore { position: absolute; top: 8px; right: 272px; padding: 0 !important; margin: 0; }
+.apphub_SectionFilter .learnMore a { display: inline-block; height: 30px; line-height: 30px; padding: 0 14px; border-radius: 3px; background: linear-gradient(#57749e 5%, #364963 95%); color: #fff !important; font-size: 12px; text-decoration: none !important; white-space: nowrap; }
+.apphub_SectionFilter .learnMore a:hover { background: linear-gradient(#6a8ab8 5%, #435a7a 95%); }
+.apphub_SectionFilter .learnMore a > span { display: inline; padding: 0; background: none; line-height: inherit; }
+.apphub_Card { box-sizing: content-box; margin: 0 2.5px 10px 2.5px !important; }
+
+.apphub_SectionFilter:not(:has(.appHubSearchContainer)) .learnMore { right: 8px; }
+.apphub_Card { max-width: 953px; }
+/* "More Ways To Connect" social links (today's React block, hashed class names): small grey icons in a row */
+.social_links { padding: 8px 4px 10px; }
+.social_links > div > div:first-child { color: #8f98a0; font-size: 12px; margin: 0 0 8px; }
+.social_links > div > div:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.social_links a { display: block; line-height: 0; text-decoration: none; }
+.social_links .tool-tip-source { display: block; line-height: 0; }
+.social_links svg { display: block; width: 28px; height: 28px; fill: #8c98a8; color: #8c98a8; }
+.social_links a:hover svg { fill: #ffffff; color: #ffffff; }
+.social_links img { display: block; width: 28px; height: 28px; }
+/* social icons as era silhouettes: official logo files (Facebook f tile, 2010 Twitter bird with its tuft, YouTube 2011 logo, Twitch.tv 2012 logo, Discord 2015 logo), turned into one-colour masks at their exact display size with the inner details cut out. */
+.social_links a[href*="facebook.com"], .social_links a[href*="twitter.com"], .social_links a[href*="//x.com"], .social_links a[href*="//www.x.com"], .social_links a[href*="youtube.com"], .social_links a[href*="twitch.tv"], .social_links a[href*="discord"] { display: block; background: #8c98a8; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: 100% 100%; }
+.social_links a[href*="facebook.com"]:hover, .social_links a[href*="twitter.com"]:hover, .social_links a[href*="//x.com"]:hover, .social_links a[href*="//www.x.com"]:hover, .social_links a[href*="youtube.com"]:hover, .social_links a[href*="twitch.tv"]:hover, .social_links a[href*="discord"]:hover { background: #ffffff; }
+.social_links a[href*="facebook.com"] > *, .social_links a[href*="twitter.com"] > *, .social_links a[href*="//x.com"] > *, .social_links a[href*="//www.x.com"] > *, .social_links a[href*="youtube.com"] > *, .social_links a[href*="twitch.tv"] > *, .social_links a[href*="discord"] > * { visibility: hidden; }
+.social_links a[href*="facebook.com"] { width: 26px; height: 26px; -webkit-mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAAAAXNSR0IArs4c6QAAAWJJREFUSEvt1b1KHVEUxfHfVaPJCwimjgga04tlikAgKWwU9EJQQx7BzkrfQEUsEshHk3SBkF60i0QJJIidnZVgqYXOxrkwTISRO2ca8cBUM3P+Z6+99jotzOKzZle7hctmGde7pwLt4hBnhYM/w/NOESlAL/AXJ7goqPMWW6lAL/HzBul7EKDNFKBzPCz1OBTqRYAWsZ4C9AOvSqDXmMpBTzCRAvQRb0qgo2xUAvDfqmOGb5gugELGPylB/xB2/pW7qjOHD7CCwbycYUzWke49FiqGPAyxhNU6oA+YrwA9wlrxu256FEP47hax9T13ZdcRFM7ayTbZy/qxUTBDP5azvj3OJIt+RfwM1ZGu8+9XzBRAAzjASGp7f0G7BIoqx+5BVca6+9L14TeeNm2GRkFzhdPHZbeP8dQVxTURURTpHU9UtI3R1KDTLDSP800DFLkZqRD30o0XX5T/qcrLNd+3rwCXMmG7hibZDwAAAABJRU5ErkJggg=='); }
+.social_links a[href*="twitter.com"], .social_links a[href*="//x.com"], .social_links a[href*="//www.x.com"] { width: 34px; height: 24px; -webkit-mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAYCAYAAACfpi8JAAAAAXNSR0IArs4c6QAAAiZJREFUSEu11jvoT2EYB/DPP4P7LTYGhQwGsbgMLsUkkmSRIpJklEmKMrIhGVBWURSRTK4RpSjKgIFcIgrFn/PoHB0/5/L6Od7xvN/n+3zPc3ufAd2f0ViJhXiLOziDr02uBrrX4TkmlXiPYkubnyohwzECbxD339tI8vvAXsaSEv4aHmJzG0eVkLF4h9vYgZv43EaEBbjagNuOg3X3dal5hYklo31Zjne1iEmJ3AlsqOKpEzIKH3oMIipnsbbne3AszSJyMSFqAVmDU73YpmJdhAsYVuFgK46UvqdEo4BH94zBpzJvnZCo+qj+pvMSkzEnr6PEgPyErcC5FCGBeYIpeefUOfmI9z3tmiLoFuaWgCObUhMiLmFaCnOfmOjOcVidMtAijFHt4/t0Vmf2AMeyejmAwTYhu7PU7OlYQJnuBYZiU5uQyOON/yQk3p8v2ImnbUIKDc/yDulK03FsTO2aXqcnsa4jJbNxr18hfzO0mvTGIItV4Vu/QubhegcRmZrPqN+ookYiTHcTHUReD+eVnmjyCxYRPY/lVYYhZBbW41CV0txoJvbG4Plb7yX8I8yosy+6ZgLi6Y8XNx6zWGaG5NHa9g/OC9NYGcNH7Sm373TERlXeQzrQYH++YDVylYUUa+HprLVWdaAgUhHtHpte62kaaFewuJXhT0BMy9hXYmgln7bJGnmdn+2iy/JnO1qvSN0gXmd//Rjx97FERW3dT/ZeAv4AP+tZxvb0h5cAAAAASUVORK5CYII='); }
+.social_links a[href*="youtube.com"] { width: 55px; height: 22px; -webkit-mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADcAAAAWCAYAAABkKwTVAAAAAXNSR0IArs4c6QAABE1JREFUWEfNmHnIplMYxn9j37LvJJEYWbLvSTNItmiSNVnKTih/IGtkGEJI9rFmaNLIOshWmGTf4w/GWIrB2A3D+X1dR8fX+y3vzLy+OfX2Ps/znuecc537uq/7Ou8oetsWApYCTgeWBdYFVgEWBpYDlm6uR2UpPu/f/gB+Sd+ZwOzcz8r3D8BnwLfAjWU+7+fUAXsFcVvgBWCxXk0wwEbsA0ztJbjlgfeANf5HYHWqGcBowd0XipwDvB6qnAFsA9wNTJrLxW0AfJR3J0sT4G9gUWBJ4C9gE2CdQcZ/KhTbG1iiy3WMFdwUYN+SC9cDpwLrA++H3/MS2V2A57Oggca5EnAjB2qjgQ+Ar4DVugQ33knl58PAdGA9YDfgSeDTCECXY/7b3TF2z91lEYFngGfLxl0M/F6Ysj+w9SATbAG8C3wOrNrlQiYJTvX6AlgE8H58UaCzymKk6aXNgNLity4mkIL920WFmueHkipp2+zfP8IVnOtbuYu57fqSg8n/e4ADgBOBc4E1gU2za2eWPLwiAyu9awM/lnw6NO8ZhfOST3Y7IrnaCZzABPhzSoT9XbT5qMS7hocUg4hRBfdoYdYxkfuvmyh+XNZgbttMqaubDZped0pQ5txrJQe3TM5JT6nwVmhhHdkReBoYC4wDHiijXlAGvLABd3BZ3P3NfbvhncCppoJz0UeXVLgjG/smILg3wir7mTqrA1/mub+vAGxkpIC9ADfCNquC2yHCUkN/A3ASUBPe6F2VBf8E7Jwdm1twFmQZY2vBHRVwm5UoVnBvA/dGVFzHSrk+LM+vLcX7lKznk2yU486u4My35xIZd/G0QpfrinLeBRyeHb19PoIzdxcfJrh3kh6aARm2YiJ3UJjzahHErYDNwzij26esbQLfVOh3bCyMpeHl7Mwh4ftt8xGcdsp6N5zIDQWupb22TnB9xqEFd3zyztzaPjkgHRZ0cHs01FaBLwHWstS04E4uyXlNkCscyu+CAk4bpyHoRMsXi4/cqUOZmDkUuDsj7dL11hGk5WDgBK0bUuW1e/bV0s0YCpwhPjt1bGJci8cKB7MOKvmqlR9rjm04paB/znmE+RA4snjaR4BWLc25qYmcNVVBsWxUtbSE6T13Tcn6HlgGmNaCUyEtgtYQjypano2jVG3ULbIHAnL98Q50qJM+kT5tl+p6WnCe8zQFnvt+DTs2jKd0fn2u30bENqaUIg31NGC7PLP26T/3bNY0uQVn0Tbvvik7c0JTL8w/XYsTas2sbd9F7fSkHm3sr3/UwUwoxfSV1ELlu22P5f1bilOp9uvB1FBrle8LwjE1Bpdns4+LS9LFqOpaRpu1UNYI1Lqs+NXD7oR5cf0dgvafR+2RZ6i+vfh9TC/BjeRhVaXvO6z2so3E3wyK037mXq/BtX8QmScmvsJhXmh4VTVPD17XHPR3nUbbPEX8mQd6W4XH7/oxV3UmKvnNOWHM+QfikWNSnsC6PQAAAABJRU5ErkJggg=='); }
+.social_links a[href*="twitch.tv"] { width: 73px; height: 24px; -webkit-mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEkAAAAYCAYAAAC2odCOAAAAAXNSR0IArs4c6QAABeNJREFUWEflmQWoZVUUhr+xE7sVEQMLY8YaHTswUBBRMbC7RcUWEwssxMZCEQVFBBPbsRN0QMVABTHGGrvdH+z13G97zr3nvnkIjgse3LNz7X+v/a94Y4CXgOWAP/lbxgBTgHWBD4v20fh5NnAk8DvgPiF/FL+nK36rl3+HA7eMQAH3uBrYuZob6x4DXN9rXRf4FvgFmAjMkhWfAdg4H2Sj3DcC/RqnPAxsCrwGfJZHfAPsmH8L3t3AnMBvwErAksC5Sc+TBlDCswlE7OfUO/O67uGaK6bG09OZz+gHkhbzYKGk49cAXiwmLgBMHkDBXkMfyiDtDtxWDFQPgXk3WcwyRft5wPGAFnjqgDq8kUF22tfAPMX8PYCbgNOAs7qApBVtXQxcG3iumngQMPuAStbDtdi9gdXz09GalO/TAS5N1jIzoFXNXUy8Btg/W9eThaU/BTybx4VuQRlayvrADsU6vwIzFd8+38uAe4DHq6f/NPB8jA3uccNtigXWKRSYSlwGnv5VUn7eYtatwK4Nq3wMLAa8lTm130ZekJcQchxwQY9JqySQX7e/DSTN3tubLY/5HLgyLyigd2Wr0gKOBhYFrsgc45qfpANcC3yXrERl5s9zPbzjvXGf2tt5fblJS5ILa5C03hOBHwAJ3W+fn3OfyZb5SuKXO4AZ89o6gemBLzOPCWYNkmudkzk5HIjWpq775aepNU5sA6kJ4DDli9LCeoSQV4Hlk8JbJK4RwBDHfwosXLRNyGM8xD6ZE6JbkvZgNUi1Lqtmjyygik9uswxik94vAGs2gNTL8gTHpy2w40cC0uXZHccmmuSy+bk+UoHkTc5XtOkxH823fWC2thJUf/cDSaciX2gJWtC4Pu9M3hPY2pL6TGM1QAOY/F8ESc+n15JffLqX9DmtFqFlDAqSy0orm7eBtHTqlOHlpoilFszK/NuWtF6K2Z5IvPRz1kWeMyRR5CpDhJDwWPJXnG2h3FmDtBTwXvFMjRfdyxAk5F4BHol3Gy2QDgCuq55n03Mzyt6txVpOAM4v+vR4i7SM7eLdxlehzzCQusRJsbde7NBCkV6cVPPLJulm5C1J3djGGKjmJIPKuYp2vaTepkmMwI3EQ94BfAVNUoN0RPao5VhDn6H4CLgvRewTwpJ0pVsWo5uCyej2YJJuyKQcIW+bcj2j6fLQPg2fbEiA5PchRVjhd3jPH3PoEXOMio2Ou4D0UbLOxTuCJJ/pqXuB9ID5a4Ak/2xVjNYbRDRcHjqSRa0g5HZgp0RyQ8FX7tD9q7TeqAZJQATpqgpUP4295ijag2e6gGSsFDlgPb62JJPsmvRrS7pfngqQ6ufWpFDctBl1CVLLxTU2lyFAG0h1jlUvVMZJNXE3bWoO6kVNFUiyukGceY7ItclogHQDsFd+Wm0guf/YHKM06bJWwRvGXFYUekkkuVMF0rEp1L8wI71Ljg16WVLNSV0tycDMAC3k4JbnZr8JqiGHxF/WuewrQfL7iyLtadJFzrQkUoN0VHIQF1cT6uc2xEkGZZZKNgR+AiRgc6myIGbcYa6kmHCemVzvrB3R8ZAqZPYfYpt1HOtG7uMTe7/a07Eeznys1MUUSB20/pCXs4WWbfbJb2b5KwDmZWYGVhhMgTSIk6szGGoIalyU4c7Y2Fyi9NbMh8yrBKuuGkaZxFuOwK4LTgJiolyLN+taoVBJ1iWYertSF/uaLkida6vzLJGkB2imM44TfP9Kca+QmDslNo8qXr1JFxCm5TECNa6+Id24Ne8a4WkZiLaziYNOZlINUkyI8sL/ERzPrBc2bZK7/vHWo81nJ6lZIK/JcDSAuzmVObaryrSxrk7CEoi1pyaReyzot+Vz5ZzHgCWqmrn9b6ZytYZQR/KSu7ngsFp6myXFRnoSk9CVG0jRMcZYmuRhqU60QUdATQduzMpYeCt5UEK2YuktekCff5C7+0m6Fva2z//NEaymM9hm3drYTw+1Z3Y2Xrj/PjolF+KMC8MxfJAyhH0z3Qy7nL8AikaU2gjs5hIAAAAASUVORK5CYII='); }
+.social_links a[href*="discord"] { width: 25px; height: 29px; -webkit-mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAdCAYAAABfeMd1AAAAAXNSR0IArs4c6QAAAfdJREFUSEvt1surjWEUx/HPcYkoJZQ4lMuElAzcZ5KUOQN/AkmRTKSUgcTI+RPOxD/gOkMYUHJJiRBGEuck98teu7Xr8fbu87bPbsvAqt3ued611vd51vN7LkOYjn04gjn4pX8bwhhOYSQah3G6/7xdMxwMyCssHiDkeUA+ZJkGxRn/G5CxfwbyE/GbihhUx0KF3zElv3Urd+NM9qcoIvlTvE2JR3tVS5Wz8QmPcT4HUQ4kwBNCduUeuogvE6hiFrbhagKrrl0hrzE8Cbmdy41dhnaFbMHNSUBW40Fl7WohP7AcLwtI1LnuuKn2hzg+YkYRWwuJhYw6lxbAF9iRdZ+WaxCDWVrxvYt1TZBL2Fk4RTuSh61MlcX/k+x7iDWF/wkca4Icah0zZwunDbid7RV4luUMSYeFzEcqsylLW1uuuXhfCdqOz7he9G9C+F6oEUgjJO6U8Qzci/t4lLu7TnCxJrtxphBHI+QdFuJbZlyA0YRczt0dM4gyhtSj/tHfsSjnsqY1ie9fW6M6ngp6g3uYXzcNrM2za3OrpEexpOLXeHZ1ydtT939I7+W61dL6xp7C6p1jA++peZS012Q9buTd0Q/rSh4/1ddPGxK2KEcxrw9KbOIDmIk7eXO2H3nVq7IPxh+hkfcatg4S0iHGcTQ8qJmU0zr5GwrwfYCOpMKJAAAAAElFTkSuQmCC'); }
+.social_links > div > div:last-child { gap: 12px; align-items: flex-start; }
+.social_links a[href*="facebook.com"] { margin-top: 2px; }
+.social_links a[href*="twitch.tv"], .social_links a[href*="twitter.com"], .social_links a[href*="//x.com"], .social_links a[href*="//www.x.com"] { margin-top: 3px; }
+.social_links a[href*="youtube.com"] { margin-top: 4px; }
+
+/* one game-info tile only: the 2012 one built by communityhub2011.js; hide today's duplicate */
+.apphub_HomeHeader > .apphub_StoreInfoHeader { display: none !important; }

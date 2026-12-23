@@ -195,11 +195,24 @@
 
     // every time the window is opened it takes the default size and sits centred, not the size it was last closed at
     function defSize() {
+      var W = null; try { W = window.SteamClient && window.SteamClient.Window; } catch (e) { }
+      function go() {
+        try {
+          var w = 1000, h = 660, sw = screen.availWidth || 1920, sh = screen.availHeight || 1080;
+          w = Math.min(w, sw); h = Math.min(h, sh);
+          var x = Math.max(0, Math.round((sw - w) / 2)), y = Math.max(0, Math.round((sh - h) / 2));
+          if (W && W.ResizeTo) { try { W.ResizeTo(w, h, true); } catch (e) { } }
+          window.resizeTo(w, h); if (W && W.MoveTo) { try { W.MoveTo(x, y); } catch (e) { } } window.moveTo(x, y);
+        } catch (e) { }
+      }
+      // a maximised window ignores resizing: restore it first
       try {
-        var w = 1000, h = 660, sw = screen.availWidth || 1920, sh = screen.availHeight || 1080;
-        w = Math.min(w, sw); h = Math.min(h, sh);
-        window.resizeTo(w, h); window.moveTo(Math.max(0, Math.round((sw - w) / 2)), Math.max(0, Math.round((sh - h) / 2)));
+        if (W && W.IsWindowMaximized && W.ToggleMaximize) {
+          W.IsWindowMaximized().then(function (m) { if (m) { W.ToggleMaximize(); setTimeout(go, 250); } else go(); }, go);
+          return;
+        }
       } catch (e) { }
+      go();
     }
     defSize();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) defSize(); });

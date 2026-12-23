@@ -1169,3 +1169,12 @@ div.quicklistselect div.option img, div.quicklistselect_options div.option img {
 	max-width: 638px;
 	width: 100%;
 }
+
+/* Guides pages: rows no longer run past their box (today's guide rows are flex rows, the 2012 collection-row rules assume blocks), and the content is left aligned like the rest of the hub */
+.apphub_ContentGuides { text-align: left; }
+.guides_home_list_ctn .workshopItemCollection { display: block !important; overflow: hidden; }
+.guides_home_list_ctn .workshopItemCollection .workshopItemDetails { margin-left: 90px !important; margin-top: 0 !important; width: auto !important; }
+#guides_content_ctn .sidebar { text-align: left; }
+#guides_content_ctn #AppHubSearch .searchTextContainer { position: relative; top: 0; height: 32px; margin: 0 0 8px; }
+
+.apphub_GetMoreContent, .apphub_GetMoreContentWait { text-align: center; }

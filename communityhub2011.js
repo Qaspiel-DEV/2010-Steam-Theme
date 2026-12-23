@@ -4,9 +4,8 @@
   if (window.__hub12) return;
   if (!/(^|\.)steamcommunity\.com$/.test(location.hostname)) return;
   if (!/^\/(app\/\d+|workshop|sharedfiles|discussions|games)(\/|$)/.test(location.pathname)) return;
-  if (/^\/workshop\/about(\/|$)/.test(location.pathname)) return; // today's React page (hashed styles, no 2012 equivalent): left as Valve draws it
   window.__hub12 = 1;
-  if (/^\/(workshop\/browse\/?|app\/\d+\/workshop\/?)$/.test(location.pathname)) { var ws = document.createElement('script'); ws.src = 'https://millennium.host/v1/themes/2010-Steam-Theme/communityworkshop2012.js'; (document.head || document.documentElement).appendChild(ws); }
+  if (/^\/(workshop\/(browse|about)\/?|app\/\d+\/workshop\/?)$/.test(location.pathname)) { var ws = document.createElement('script'); ws.src = 'https://millennium.host/v1/themes/2010-Steam-Theme/communityworkshop2012.js'; (document.head || document.documentElement).appendChild(ws); }
   var T = 'https://millennium.host/v1/themes/2010-Steam-Theme/', IMG = T + 'img2011/hub12/';
   var cssN = 0;
   function tok(n) { window.__st11g ? window.__st11g.tok(n) : (window.__st11q = (window.__st11q || []).concat(n)); }
@@ -55,7 +54,7 @@
     if (fx > 0.01) c.style.marginLeft = (-fx) + 'px'; if (fy > 0.01) c.style.marginTop = (-fy) + 'px';
   }  window.addEventListener('resize', function () { snapSocial(); });  function fix() {
     skin(); if (document.body) { header(); document.body.classList.remove('responsive_page'); }
-    if (!/^\/(workshop\/browse\/?|app\/\d+\/workshop\/?)$/.test(location.pathname)) document.body.classList.add('hub12flat'); storeInfo(); storeBtn(); snapSocial(); footerPlace(); swap(); chkReady(); var wl = document.querySelectorAll('a[href*="/workshop/"]'); for (var w = 0; w < wl.length; w++) { var wm = /\/app\/(\d+)\/workshop\/?$/.exec(wl[w].getAttribute('href') || ''); if (wm) wl[w].setAttribute('href', 'https://steamcommunity.com/workshop/browse/?appid=' + wm[1]); }
+    if (!/^\/(workshop\/(browse|about)\/?|app\/\d+\/workshop\/?)$/.test(location.pathname)) document.body.classList.add('hub12flat'); storeInfo(); storeBtn(); snapSocial(); footerPlace(); swap(); chkReady(); var wl = document.querySelectorAll('a[href*="/workshop/"]'); for (var w = 0; w < wl.length; w++) { var wm = /\/app\/(\d+)\/workshop\/?$/.exec(wl[w].getAttribute('href') || ''); if (wm) wl[w].setAttribute('href', 'https://steamcommunity.com/workshop/browse/?appid=' + wm[1]); }
   }
   new MutationObserver(function () { fix(); }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.body) fix(); else document.addEventListener('DOMContentLoaded', fix);

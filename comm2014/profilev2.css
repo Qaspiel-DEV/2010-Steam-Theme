@@ -1910,3 +1910,20 @@ div.profile_page.has_profile_background.full_width_background .profile_animated_
 	height: 100%;
 	background: none;
 }
+
+/* Profile header and right column, as in Valve's current profile stylesheet. The mobile copy of the summary is always hidden (the page uses the desktop
+   layout), the summary text is clipped to its box, and the right column gets its translucent panel so its text reads over custom backgrounds. */
+.profile_header_summary { overflow: hidden; white-space: wrap; }
+.profile_header_summary.mobile { display: none !important; }
+.profile_header .profile_summary { text-wrap: wrap; overflow-wrap: break-word; }
+.profile_header .profile_summary.noexpand { height: 76px; }
+.profile_summary_modal_desc { padding-bottom: 20px; }
+.profile_summary_modal.viewing_own_profile { padding: 10px; border: 1px solid #ffffff; font-style: italic; }
+.profile_rightcol {
+	background-color: #101214;
+	background-color: rgba( 0, 0, 0, 0.3 );
+	backdrop-filter: blur(20px);
+	padding: 10px;
+	border-radius: 3px;
+}
+.private_profile .profile_rightcol { background-color: transparent; }

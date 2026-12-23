@@ -1300,3 +1300,25 @@ playback timings (ms):
   PetaboxLoader3.datanode: 50.616 (2)
   revisit.resolve: 78.669
 */
+
+/* Dialogs: the modal is a <dialog>, so without these rules the browser's own white box, border and padding show around it, and nothing dims the page. */
+dialog.newmodal {
+	margin: 0;
+	padding: 0;
+	right: auto;
+	border: 0;
+	background: transparent;
+	color: inherit;
+}
+.newmodal_background {
+	position: fixed;
+	z-index: 900;
+	background: #000000;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+}
+html.responsive .newmodal_background { position: absolute; }
+html.responsive .newmodal { min-width: 0; }
+html.responsive .newmodal_content { max-width: 646px; min-width: 280px; }

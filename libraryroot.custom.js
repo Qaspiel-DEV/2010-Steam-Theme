@@ -653,7 +653,21 @@ document.addEventListener('scroll', function () {
 		setT(box.querySelector('.H8XUB95CsZU- > .mMpcOlH36Rc-'), 'Locked achievements');
 		var vb = [].filter.call(host.children, function (c) { return c.tagName === 'BUTTON'; })[0];
 		setT(vb, 'View All Achievements');
-		// the 2010 button opened the community stats page (rebuilt by communityachieve2012.js), not today's modal
+		// every clickable thing in this box (icons, the "+N" tile, the recent achievement) opens the same 2012 page instead of today's modal
+		if (!window.__st11achL) {
+			window.__st11achL = 1;
+			['pointerdown', 'mousedown', 'mouseup', 'click'].forEach(function (ev) {
+				window.addEventListener(ev, function (e) {
+					var bx = boxOf('achievements'), t = e.target; if (!bx || !t || !bx.contains(t)) return;
+					var im = bx.querySelector('img[src*="/achievements/"]'), m = im && /\/achievements\/(\d+)\//.exec(im.src), sc;
+					if (!m) return;
+					e.preventDefault(); e.stopPropagation();
+					if (ev !== 'click') return;
+					try { sc = (window.opener || window).SteamClient; } catch (x) { }
+					if (sc && sc.URL && sc.URL.ExecuteSteamURL) sc.URL.ExecuteSteamURL('steam://openurl/https://steamcommunity.com/my/achievements/' + m[1]);
+				}, true);
+			});
+		}
 		if (vb && !vb.__st11ach) {
 			vb.__st11ach = 1;
 			vb.addEventListener('click', function (e) {
@@ -689,6 +703,17 @@ document.addEventListener('scroll', function () {
 					if (window.__st11ssSkip) return;
 					var t = e.target, op = window.opener || window, m;
 					// a thumbnail in the row (Steam's own or one added here): open the window on that very screenshot, in its own game
+					// the little upload button on a thumbnail: Steam's own on its four, ours on the others
+					if (t && t.closest && t.closest('.lRAhLlqP5yI-')) return;
+					var up = t && t.closest && t.closest('.st11up');
+					if (up) {
+						e.preventDefault(); e.stopPropagation();
+						if (ev === 'click' && !up.__busy) {
+							up.__busy = 1; var sc2; try { sc2 = op.SteamClient.Screenshots; } catch (x) { }
+							if (sc2 && sc2.UploadLocalScreenshot) sc2.UploadLocalScreenshot(up.getAttribute('data-g'), +up.getAttribute('data-h'), 2).then(function () { SHOTS.at = 0; up.remove(); }, function () { up.__busy = 0; });
+						}
+						return;
+					}
 					var th = t && t.closest && t.closest('.st11sh, ._0aqDBuJsqt4- > *');
 					if (th && !th.classList.contains('st11smore') && th.closest('.pPDrGEY0Zu4-')) {
 						e.preventDefault(); e.stopPropagation();
@@ -734,6 +759,9 @@ document.addEventListener('scroll', function () {
 			if (grid.querySelector('.st11sh[data-i="' + q + '"]')) continue;
 			var d = document.createElement('div'); d.className = 'st11sh'; d.setAttribute('data-i', q); d.style.width = wd[q] + 'px';
 			var im = document.createElement('img'); im.src = 'https://steamloopback.host/' + String(L[q].strUrl).replace(/^\//, ''); im.draggable = false; d.appendChild(im);
+			// the same little upload button Steam draws on its own thumbnails (copied from one of them), for screenshots not uploaded yet
+			var nu = react[0] && react[0].querySelector('.lRAhLlqP5yI-');
+			if (nu && !L[q].bUploaded) { var u = nu.cloneNode(true); u.classList.add('st11up'); u.setAttribute('data-g', L[q].strGameID); u.setAttribute('data-h', L[q].hHandle); u.removeAttribute('id'); d.appendChild(u); }
 			grid.insertBefore(d, more || null);
 		}
 		if (total > k) {

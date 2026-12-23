@@ -215,6 +215,30 @@
       go();
     }
     defSize();
+    // right-click on a thumbnail: the actions Steam's own thumbnail menu has that can be done from here
+    var ctx = el('div', 'st11-menu st11-ctx'); ctx.hidden = true; root.appendChild(ctx);
+    function copyImg(s) {
+      return fetch(full(s)).then(function (r) { return r.blob(); }).then(function (b) { return createImageBitmap(b); }).then(function (bm) {
+        var c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0);
+        return new Promise(function (ok) { c.toBlob(ok, 'image/png'); });
+      }).then(function (png) { return navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); });
+    }
+    grid.addEventListener('contextmenu', function (e) {
+      var th = e.target.closest('.st11-th'); if (!th) return; e.preventDefault();
+      var s = ST.view[+th.getAttribute('data-i')]; if (!s) return;
+      if (ST.sel.indexOf(key(s)) < 0) { ST.sel = [key(s)]; mark(); }
+      var one = ST.sel.length === 1;
+      ctx.innerHTML = (s.bUploaded ? '' : '<div class="st11-mi" data-c="up">Share on Steam...</div>') + (one ? '<div class="st11-mi" data-c="copy">Copy to Clipboard</div><div class="st11-mi" data-c="save">Save Image...</div>' : '') + '<div class="st11-mi" data-c="del">Delete...</div>';
+      ctx.__s = s; ctx.hidden = false;
+      var rr = root.getBoundingClientRect(); ctx.style.left = Math.min(e.clientX - rr.left, rr.width - ctx.offsetWidth - 4) + 'px'; ctx.style.top = Math.min(e.clientY - rr.top, rr.height - ctx.offsetHeight - 4) + 'px';
+    });
+    ctx.addEventListener('click', function (e) {
+      var m = e.target.closest('.st11-mi'); if (!m) return; var c = m.getAttribute('data-c'), s = ctx.__s; ctx.hidden = true;
+      if (c === 'up') doUpload(); else if (c === 'del') doDelete();
+      else if (c === 'copy') copyImg(s).catch(function () { });
+      else if (c === 'save') { var a = document.createElement('a'); a.href = full(s); a.download = String(s.strUrl).split('/').pop(); document.body.appendChild(a); a.click(); a.remove(); }
+    });
+    document.addEventListener('click', function () { ctx.hidden = true; });
     // no browser context menu in this window (the caption box keeps it for copy and paste)
     document.addEventListener('contextmenu', function (e) { if (!(e.target && e.target.closest && e.target.closest('textarea, input'))) e.preventDefault(); }, true);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) defSize(); });

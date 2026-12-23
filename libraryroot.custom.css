@@ -4471,3 +4471,12 @@ html[data-st11icons="off"] #st11view .st11ph.g .fr { display: none !important; }
 .ClipManager .OpenedItemContainer .Kgb16ZWWDP0- { color: #D1CFCD !important; text-transform: uppercase; font-size: 12px !important; }
 .ClipManager .OpenedItemContainer ._4BOCkN2EgH0- { background: linear-gradient(#3B3937, #2B2927); border-bottom: 1px solid #1A1918; }
 .ClipManager .I798kUujCM0- ._9252NGp0Yxo- img.aNhCjdPCVKM- { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+
+/* screenshot row: thumbnails (Steam's four and the ones added by the script) share one hover, a thin light frame like the 2014 client's selectable images; the upload button brightens with it */
+.C7Z0ls42HrA- ._0aqDBuJsqt4- > .lldhB0E1rN8-, .C7Z0ls42HrA- ._0aqDBuJsqt4- > .st11sh { position: relative; cursor: pointer; }
+.C7Z0ls42HrA- ._0aqDBuJsqt4- > .lldhB0E1rN8-::after, .C7Z0ls42HrA- ._0aqDBuJsqt4- > .st11sh::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border: 1px solid transparent; pointer-events: none; z-index: 2; }
+.C7Z0ls42HrA- ._0aqDBuJsqt4- > .lldhB0E1rN8-:hover::after, .C7Z0ls42HrA- ._0aqDBuJsqt4- > .st11sh:hover::after { border-color: #D1CFCD; }
+.C7Z0ls42HrA- ._0aqDBuJsqt4- > .st11sh .lRAhLlqP5yI- { position: absolute; right: 4px; top: 4px; width: 19px; height: 19px; opacity: 0.4; filter: drop-shadow(0 0 2px #000); z-index: 3; cursor: pointer; }
+.C7Z0ls42HrA- ._0aqDBuJsqt4- > .lldhB0E1rN8-:hover .lRAhLlqP5yI-, .C7Z0ls42HrA- ._0aqDBuJsqt4- > .st11sh:hover .lRAhLlqP5yI- { opacity: 0.9; }
+.C7Z0ls42HrA- ._0aqDBuJsqt4- > .lldhB0E1rN8- .lRAhLlqP5yI-:hover, .C7Z0ls42HrA- ._0aqDBuJsqt4- > .st11sh .lRAhLlqP5yI-:hover { opacity: 1; }
+.C7Z0ls42HrA- ._0aqDBuJsqt4- > .st11sh .lRAhLlqP5yI- svg { width: 100%; height: 100%; display: block; }

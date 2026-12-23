@@ -67,7 +67,7 @@ body.st11ss-on, body.st11ss-on .PopupFullWindow { background: #383635 !important
 
 /* delete / upload dialogs and the full size view */
 .st11-modal { position: absolute; inset: 0; z-index: 80; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
-.st11-modal[hidden], .st11-menu[hidden], .st11-light[hidden] { display: none !important; }
+.st11-modal[hidden], .st11-menu[hidden], .st11-ctx[hidden], .st11-light[hidden] { display: none !important; }
 .st11-dlg { width: 325px; background: #383635; border: 1px solid #706D69; box-shadow: 0 0 0 1px #171614; }
 .st11-dlg-t { height: 26px; line-height: 26px; padding: 0 10px; font-size: 12px; background: linear-gradient(#4A4846, #2B2927); border-bottom: 1px solid #171614; }
 .st11-dlg-b { position: relative; padding: 18px 15px 8px 62px; min-height: 80px; color: #D1CFCD; }

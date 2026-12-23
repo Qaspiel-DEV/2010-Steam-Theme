@@ -1192,3 +1192,24 @@ div.quicklistselect div.option img, div.quicklistselect_options div.option img {
 /* Workshop front page: the 75px spacer was made for today's 102px banner; the 2012 banner is 135px, which left a gap above the tabs. The active tab is blue like the other tab rows */
 .homeTabSpacer { padding-top: 12px; }
 a.sectionTab.active, a.sectionTab.active:hover { background: linear-gradient(#57749E 5%, #364963 95%); color: #fff; }
+
+/* Workshop front page in the 2012 layout (August 2012 capture): no tab row and no "Browse All Workshops" bar, five tiles to a row across the full width; the sort links stay, as one line above the tiles */
+.homeTabSpacer { display: none; }
+.browseApps { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.browseApps .browseAppsTitleContainer { display: none; }
+.browseApps .workshopAppsSort { order: 1; width: 100%; height: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 14px 0 6px; padding: 0 2px; float: none; }
+.browseApps .workshopAppsSort .workshopAppsSortTitle { display: block; height: auto; width: auto; padding: 0; margin: 0; font-size: 11px; color: #8f98a0; text-transform: uppercase; }
+.browseApps .workshopAppsSort .browseOption { width: auto; height: auto; margin: 0; padding: 0; background: none; }
+.browseApps .workshopAppsSort .browseOption .rightbox_list_option_content { height: auto; width: auto; padding: 0 2px; line-height: 16px; }
+.browseApps .workshopAppsSort .browseOption.selected .rightbox_list_option_content { color: #fff; border-bottom: 1px solid #67c1f5; }
+.browseApps .workshopApps { order: 2; width: 950px; }
+.browseApps .workshopApps #workshop_appsRows, .browseApps .workshopApps #publicBrowseHighlightedApps { width: 930px; }
+.browseApps .workshop_apps_paging { order: 3; width: 950px; }
+.browseApps { background: none !important; border: 0 !important; }
+.workshopApps, .workshopApps #workshop_appsRows { background: none !important; }
+.workshopAppsRow { display: flex; justify-content: space-evenly; align-items: flex-start; width: 948px !important; margin: 0 0 20px; padding: 16px 0 6px; border: 1px solid rgba(0,0,0,0.5); border-radius: 3px; background-color: rgba(0,0,0,0.25); }
+.workshopAppsRow .app { float: none; margin: 0; }
+.browseApps .workshopApps #workshop_appsRows, .browseApps .workshopApps #publicBrowseHighlightedApps { width: 950px; }
+.workshopAppsRow { margin-left: -10px; padding-bottom: 16px; box-sizing: border-box; width: 950px !important; }
+.workshop_apps_paging { margin-top: -6px; }
+.workshopAppsRow > :not(.app) { display: none; }

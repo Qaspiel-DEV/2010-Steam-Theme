@@ -330,10 +330,9 @@ a.recent_game_discussion.last
 }
 
 /* tabs on the Discussions pages are the hub's tabs (apphub_sectionTab): the same 26px grey boxes, the active one only in a blue gradient (not taller), sitting 5px lower over the 5px bar. !important because webkit.css has an older group-tab design (35px active tab) */
-.discussions_header.responsive_hidden { position: relative; display: flex; flex-direction: row; align-items: flex-end; gap: 0; border-bottom: 5px solid #364963 !important; padding: 0 0 0 15px; margin-bottom: 16px; }
+.discussions_header.responsive_hidden { position: relative; display: flex; flex-direction: row; align-items: flex-end; gap: 0; border-bottom: 5px solid #364963 !important; padding: 0 0 0 10px; margin-bottom: 16px; }
 html { overflow-y: scroll; }
 .discussions_header a.group_tab, .discussions_header a.group_tab:hover, .discussions_header a.group_tab.active, .discussions_header a.group_tab.active:hover { position: relative; top: 0; display: block; float: none; margin: 4px 0 0 5px !important; padding: 0 12px !important; height: 26px !important; line-height: 26px !important; color: #dadada !important; background: #3A3A3A !important; border: 0 !important; border-radius: 2px 2px 0 0 !important; text-decoration: none; font-size: 14px; }
-.discussions_header a.group_tab:first-child { margin-left: 0 !important; }
 .discussions_header a.group_tab:hover { background: #454545 !important; }
 .discussions_header a.group_tab.active, .discussions_header a.group_tab.active:hover { background: linear-gradient(#57749E 5%, #364963 95%) !important; }
 .discussions_header a.group_tab > span { display: inline; padding: 0 !important; height: auto; line-height: inherit; background: none !important; color: inherit; border: 0; }

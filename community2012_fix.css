@@ -80,3 +80,289 @@ body > div.forum_comment_action_menu { background: #172436 !important; padding: 
 
 /* one game-info tile only: the 2012 one built by communityhub2011.js; hide today's duplicate */
 .apphub_HomeHeader > .apphub_StoreInfoHeader { display: none !important; }
+
+/* modal content window (community/uploaded screenshot, guide, workshop item popups): the 2014 modalContent.css, which nothing loaded; without it the frame is 300px wide and Valve's script sizes the popup from that */
+
+.modalBody
+{
+	overflow-y: scroll;
+	overflow-x: auto;
+}
+
+#modalContent.modal_frame
+{
+	min-width: 480px;
+	height: 600px;
+	border: 2px solid #4b4b4b;
+	border-radius: 2px;
+	background-color: black;
+}
+
+#modalContentTitleBar
+{
+	color: white;
+	padding: 4px 2px;
+	text-align: left;
+
+	background: rgb(88,88,88); /* Old browsers */
+	background: linear-gradient(to bottom,  rgba(88,88,88,1) 0%,rgba(76,76,76,1) 100%); /* W3C */
+}
+
+.modalContentDismissImage
+{
+	position: absolute;
+	top: 5px;
+	right: -5px;
+	cursor: pointer;
+	width: 18px;
+	height: 14px;
+}
+
+#modalContentWait
+{
+	position: absolute;
+	top: 24px;
+	bottom: 11px;
+	right: 11px;
+	left: 11px;
+	background-color: black;
+	padding-top: 267px;
+	text-align: center;
+}
+
+#modalContentScrollbarHack
+{
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	overflow-y: scroll;
+	overflow-x: auto;
+	z-index:901;
+}
+
+#modalContentFrameContainer
+{
+	background-color: black;
+}
+
+.modalContent_iFrame
+{
+	width: 100%;
+	border: none;
+}
+
+/* the popup is as wide as the 2012 layout wants (Valve's script sizes it from the page's aspect ratio, which gives a thin column for tall pages) */
+#modalContent.modal_frame { width: min(1000px, 95vw) !important; }
+
+/* Steam Discussions home and forum lists: rules from Valve's discussions.css, forums.css and groupv2.css for classes the theme's 2012 stylesheets have no rule for */
+.discussions_forumlist_header {
+	font-size: 11px;
+	color: #a6a4a1;
+	margin-bottom: 8px;
+}
+.discussions_forumlist_topiccount, .discussions_forumlist_lastpost {
+	float: inline-end;
+	text-align: end;
+}
+.discussions_forumlist_topiccount {
+	width: 140px;
+	padding-inline-end: 16px;
+	overflow: hidden;
+}
+.discussions_forumlist_lastpost {
+}
+.forum_list_ctn .forum_list_left {
+	width: 608px;
+	float: inline-start;
+}
+.forum_list_ctn .forum_list_right {
+	float: inline-end;
+	width: 289px;
+	background: rgba( 0, 0, 0, 0.2 );
+	padding: 16px;
+}
+.discussions_forum_row {
+	position: relative;
+	height: 67px;
+	background-color: rgba( 84, 133, 183, 0.2);
+	margin-bottom: 2px;
+	color: #858381;
+}
+.discussions_forum_row:hover {
+	background-color: rgba( 117, 186, 255, 0.3);
+}
+.discussions_forum_row .discussions_forumlist_topiccount, .discussions_forum_row .discussions_forumlist_lastpost {
+	line-height: 67px;
+}
+.discussions_forum_row.unread .discussions_forumlist_topiccount, .discussions_forum_row.unread .discussions_forumlist_lastpost {
+	color: #e1e1e1;
+}
+.discussions_forumlist_forumname {
+	color: #e1e1e1;
+}
+.discussions_forum_row.unread .discussions_forumlist_forumname {
+	font-weight: bold;
+}
+.discussions_forumlist_forumname.no_description {
+	line-height: 67px;
+}
+.discussions_forumlist_linkoverlay {
+	position: absolute;
+	top: 0;
+	inset-inline-end: 0;
+	bottom: 0;
+	inset-inline-start: 0;
+}
+.discussions_forumlist_linkoverlay img {
+	width: 100%;
+	height: 67px;
+}
+.discussions_link_icon {
+	width: 16px;
+	height: 16px;
+	margin-inline-end: 6px;
+	display: inline-block;
+
+	background-image: url( 'https://community.akamai.steamstatic.com/public/images/skin_1/discussions_links_icons.png' );
+	background-repeat: no-repeat;
+
+	vertical-align: middle;
+}
+.discussions_link_icon.guidelines {
+	background-position: 0 0;
+}
+.discussiontab_loading {
+	text-align: center;
+	padding-top: 64px;
+}
+.discussion_tab_content_area h2 {
+	font-size: 18px;
+	line-height: 22px;
+	margin: 0 0 18px;
+}
+.discussion_tab_content_area h2.discussion_primary_header {
+	font-size: 24px;
+	margin-bottom: 22px;
+}
+.discussion_tab_content_rule {
+	border-top: 1px solid #34455d;
+	margin-bottom: 12px;
+	margin-top: 20px;
+}
+.discussions_view_more_link {
+	float: inline-end;
+	line-height: 22px;
+}
+.discussions_view_more_link a {
+	color: #529CDE;
+	font-size: 11px;
+}
+.discussions_view_more_link a:hover {
+	color: #529CDE;
+	text-decoration: underline;
+}
+a.recent_game_discussion.quasi_official_group
+{
+	display: block;
+	margin-inline-end: 0;
+	margin-bottom: 10px;
+	width: 280px;
+}
+.recent_game_discussion_name {
+	color: #e1e1e1;
+	font-size: 14px;
+	font-weight: bold;
+}
+.recent_game_discussion_count {
+	color: #939393;
+}
+.forumselector .responsive_tab_control {
+	align-items: center;
+	display: flex;
+	flex-direction: row;
+	gap: 8px;
+	justify-content: center;
+}
+.group_tabs .responsive_hidden {
+	align-items: end;
+	border-bottom: 5px solid #417B9C;
+	display: flex;
+	flex-direction: row;
+	gap: 5px;
+}
+.group_tabs .nonresponsive_hidden {
+	margin-inline: 1%;
+}
+a.recent_game_discussion {
+	display: inline-block;
+	position: relative;
+	width: 296px;
+	height: 36px;
+
+	padding: 3px;
+
+	margin-inline-end: 16px;
+	margin-bottom: 16px;
+
+	background-color: rgba( 84, 133, 183, 0.2);
+}
+a.recent_game_discussion:hover {
+	background-color: rgba( 117, 186, 255, 0.3);
+}
+a.recent_game_discussion.last
+{
+	margin-inline-end: 0;
+}
+.recent_game_discussion .playerAvatar {
+	float: inline-start;
+	margin-inline-end: 8px;
+}
+.recent_game_discussion .recent_game_discussions_unread_indicator {
+	float: inline-end;
+	margin-inline-start: 8px;
+
+	height: 40px;
+	line-height: 40px;
+
+	padding: 0px 8px;
+}
+.group_tabs .responsive_hidden {
+	align-items: end;
+	border-bottom: 5px solid #417B9C;
+	display: flex;
+	flex-direction: row;
+	gap: 5px;
+}
+.group_tab {
+	background-color: rgba( 0, 0, 0, 0.5 );
+	border-radius: 2px 2px 0 0;
+	color: #dadada;
+	display: inline-block;
+	height: 29px;
+	line-height: 29px;
+	padding-inline: 12px;
+}
+a.group_tab:hover {
+	background-color: rgba( 102, 192, 244, 0.8 );
+	color: #ffffff;
+}
+.group_tab.active {
+	margin-top: 0px;
+	height: 34px;
+	padding: 0;
+	text-decoration: none;
+	border: none;
+
+	background: #417B9C; 
+	background: -webkit-linear-gradient( top, #5AA9D6 5%, #417B9C 95%);
+	background: linear-gradient( to bottom, #5AA9D6 5%, #417B9C 95%);
+}
+.group_tab.active > span {
+	border-radius: 2px 2px 0 0;
+	color: #ffffff;
+	height: 35px;
+	line-height: 36px;
+	padding: 0 19px;
+}

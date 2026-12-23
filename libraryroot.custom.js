@@ -366,12 +366,12 @@ if (document.title == 'Steam') {
   if (document.title !== 'Steam' || !window.opener) return;
   var op = window.opener, S = 'https://store.steampowered.com/', C = 'https://steamcommunity.com/', M = C + 'my/';
   // entries and addresses are those of Steam's own hover menus (read from them and each item's address checked by clicking it); Library has the 2010 headings instead of Home / Collections / Downloads
-  var ME = C + 'id/qaspiel/';
+  var ME = C + 'my/', SID = ''; try { SID = op.App.m_CMInterface.steamid.ConvertTo64BitString(); } catch (e) { }
   var menus = {
-    store: [['Featured', S], ['Discovery Queue', S + 'explore/'], ['Wishlist', S + 'wishlist/id/qaspiel/'], ['Personal Calendar', S + 'personalcalendar/'], ['Points Shop', S + 'points/shop/'], ['News', S + 'news/'], ['Charts', S + 'charts/']],
+    store: [['Featured', S], ['Discovery Queue', S + 'explore/'], ['Wishlist', S + 'wishlist/'], ['Personal Calendar', S + 'personalcalendar/'], ['Points Shop', S + 'points/shop/'], ['News', S + 'news/'], ['Charts', S + 'charts/']],
     library: [['Games', 'lib:games'], ['Media', 'lib:media'], ['Tools', 'lib:tools'], ['Downloads', 'lib:downloads']],
     community: [['Home', C], ['Discussions', C + 'discussions/'], ['Workshop', C + 'workshop/'], ['Market', C + 'market/'], ['Broadcasts', C + '?subsection=broadcasts']],
-    me: [['Activity', ME + 'home/'], ['Profile', ME], ['Friends', ME + 'friends/'], ['Groups', ME + 'groups/'], ['Content', ME + 'screenshots/'], ['Badges', ME + 'badges/'], ['Inventory', ME + 'inventory/'], ['Steam Replay', S + 'replay/76561198036807004/2025']]
+    me: [['Activity', ME + 'home/'], ['Profile', ME], ['Friends', ME + 'friends/'], ['Groups', ME + 'groups/'], ['Content', ME + 'screenshots/'], ['Badges', ME + 'badges/'], ['Inventory', ME + 'inventory/'], ['Steam Replay', S + 'replay/' + (SID ? SID + '/' + (new Date().getFullYear() - (new Date().getMonth() < 11 ? 1 : 0)) : '')]]
   };
   var menu = document.createElement('div'), cur = null, hideT = 0;
   menu.id = 'st11nav'; document.body.appendChild(menu);
@@ -686,8 +686,24 @@ document.addEventListener('scroll', function () {
 			window.__st11ssL = 1;
 			['pointerdown', 'mousedown', 'click'].forEach(function (ev) {
 				window.addEventListener(ev, function (e) {
-					var t = e.target, b = t && t.closest && t.closest('button[data-st11t="View screenshot library"]'); if (!b) return;
-					var m, op = window.opener || window; try { m = /\/library\/app\/(\d+)/.exec(op.MainWindowBrowserManager.m_history.location.pathname || ''); } catch (x) { }
+					if (window.__st11ssSkip) return;
+					var t = e.target, op = window.opener || window, m;
+					// a thumbnail in the row (Steam's own or one added here): open the window on that very screenshot, in its own game
+					var th = t && t.closest && t.closest('.st11sh, ._0aqDBuJsqt4- > *');
+					if (th && !th.classList.contains('st11smore') && th.closest('.pPDrGEY0Zu4-')) {
+						e.preventDefault(); e.stopPropagation();
+						if (ev !== 'click') return;
+						var im = th.tagName === 'IMG' ? th : th.querySelector('img'), src = im ? (im.currentSrc || im.src || '') : '', nm = decodeURIComponent(src.split('?')[0].split('/').pop() || ''), hit = null;
+						(SHOTS.all || []).forEach(function (x) { if (!hit && nm && String(x.strUrl).split('/').pop() === nm) hit = x; });
+						var bx = th.closest('.pPDrGEY0Zu4-'), bb = bx && [].filter.call(bx.querySelectorAll('button'), function (q) { return /screenshot library/i.test(q.getAttribute('data-st11t') || ''); })[0];
+						try { m = /\/library\/app\/(\d+)/.exec(op.MainWindowBrowserManager.m_history.location.pathname || ''); } catch (x) { }
+						var app = hit ? +hit.nAppID : m ? +m[1] : 0;
+						if (app) try { op.__st11ssReq = { app: app, handle: hit ? String(hit.hHandle) : null, t: Date.now() }; } catch (x) { }
+						if (bb) { window.__st11ssSkip = 1; try { bb.click(); } finally { window.__st11ssSkip = 0; } }
+						return;
+					}
+					var b = t && t.closest && t.closest('button[data-st11t="View screenshot library"]'); if (!b) return;
+					try { m = /\/library\/app\/(\d+)/.exec(op.MainWindowBrowserManager.m_history.location.pathname || ''); } catch (x) { }
 					if (m) try { op.__st11ssReq = { app: +m[1], t: Date.now() }; } catch (x) { }
 				}, true);
 			});

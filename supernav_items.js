@@ -5,9 +5,9 @@
 //   today's Profile: Activity, Profile, Friends, Groups, Content, Badges, Inventory, Steam Replay          -> 2014: Activity, Profile, Friends, Groups, Content, Badges, Inventory
 // To go back to today's lists, remove the "supernav_items.js" entry from skin.json.
 (function () {
-  var S = 'https://store.steampowered.com/', C = 'https://steamcommunity.com/', ME = C + 'id/qaspiel/';
+  var S = 'https://store.steampowered.com/', C = 'https://steamcommunity.com/', ME = C + 'my/';
   var lists = {
-    'Store Supernav': [['Featured', S], ['News', S + 'news/'], ['Recommended', S + 'recommended/'], ['Wishlist', S + 'wishlist/id/qaspiel/'], ['Stats', S + 'charts/?st11stats=1']],
+    'Store Supernav': [['Featured', S], ['News', S + 'news/'], ['Recommended', S + 'recommended/'], ['Wishlist', S + 'wishlist/'], ['Stats', S + 'charts/?st11stats=1']],
     'Library Supernav': [['Games', 'lib:games'], ['Media', 'lib:media'], ['Tools', 'lib:tools'], ['Downloads', 'lib:downloads']],
     'Community Supernav': [['Home', C], ['Discussions', C + 'discussions/'], ['Workshop', C + 'workshop/'], ['Market', C + 'market/']],
     'Profile Supernav': [['Activity', ME + 'home/'], ['Profile', ME], ['Friends', ME + 'friends/'], ['Groups', ME + 'groups/'], ['Content', ME + 'screenshots/'], ['Badges', ME + 'badges/'], ['Inventory', ME + 'inventory/']]

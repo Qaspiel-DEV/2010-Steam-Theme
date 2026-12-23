@@ -58,7 +58,7 @@
       var r; try { r = op.__st11ssReq; } catch (e) { }
       if (!r || r.t === lastT) return false; lastT = r.t;
       if (Date.now() - r.t > 15000) return false;
-      ST.filter = r.app; ST.sel = []; ST.anchor = -1;
+      ST.filter = r.app; ST.sel = []; ST.anchor = -1; ST.openH = r.handle ? String(r.handle) : null;
       var l = root.querySelector('.st11-list'); if (l) l.scrollTop = 0;
       return true;
     }
@@ -77,6 +77,12 @@
       empty.textContent = ST.view.length ? '' : 'No screenshots have been taken for this game.';
       root.querySelector('[data-a=disk]').style.display = ST.filter ? '' : 'none';
       renderDet();
+      // a thumbnail pressed in a game page's screenshot row opens that screenshot full size
+      if (ST.openH) {
+        var oi = -1; ST.view.forEach(function (s, i) { if (oi < 0 && String(s.hHandle) === ST.openH) oi = i; });
+        ST.openH = null;
+        if (oi >= 0) { ST.sel = [key(ST.view[oi])]; mark(); showLight(oi); var tt = grid.children[oi]; if (tt && tt.scrollIntoView) tt.scrollIntoView({ block: 'nearest' }); }
+      }
     }
     function mark() { [].forEach.call(grid.children, function (c) { var s = ST.view[+c.getAttribute('data-i')]; c.classList.toggle('on', ST.sel.indexOf(key(s)) >= 0); }); renderDet(); }
     grid.addEventListener('click', function (e) {
@@ -187,8 +193,18 @@
       if (e.key === 'Escape') light.hidden = true; else if (e.key === 'ArrowRight') showLight(lightI + 1); else if (e.key === 'ArrowLeft') showLight(lightI - 1);
     });
 
+    // every time the window is opened it takes the default size and sits centred, not the size it was last closed at
+    function defSize() {
+      try {
+        var w = 1000, h = 660, sw = screen.availWidth || 1920, sh = screen.availHeight || 1080;
+        w = Math.min(w, sw); h = Math.min(h, sh);
+        window.resizeTo(w, h); window.moveTo(Math.max(0, Math.round((sw - w) / 2)), Math.max(0, Math.round((sh - h) / 2)));
+      } catch (e) { }
+    }
+    defSize();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) defSize(); });
     load();
-    setInterval(function () { if (applyReq()) render(); }, 300);
+    setInterval(function () { if (applyReq()) { render(); defSize(); } }, 300);
     // Steam refreshes its own page when a screenshot is taken; refresh the list now and then
     setInterval(function () { if (!document.hidden && modal.hidden) { SC.GetAllAppsLocalScreenshotsCount().then(function (n) { if (n !== ST.all.length) load(); }); } }, 5000);
   }

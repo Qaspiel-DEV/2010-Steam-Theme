@@ -163,7 +163,7 @@ body > div.forum_comment_action_menu { background: #172436 !important; padding: 
 	margin-bottom: 8px;
 }
 .discussions_forumlist_topiccount, .discussions_forumlist_lastpost {
-	float: inline-end;
+	float: right;
 	text-align: end;
 }
 .discussions_forumlist_topiccount {
@@ -175,10 +175,10 @@ body > div.forum_comment_action_menu { background: #172436 !important; padding: 
 }
 .forum_list_ctn .forum_list_left {
 	width: 608px;
-	float: inline-start;
+	float: left;
 }
 .forum_list_ctn .forum_list_right {
-	float: inline-end;
+	float: right;
 	width: 289px;
 	background: rgba( 0, 0, 0, 0.2 );
 	padding: 16px;
@@ -211,9 +211,9 @@ body > div.forum_comment_action_menu { background: #172436 !important; padding: 
 .discussions_forumlist_linkoverlay {
 	position: absolute;
 	top: 0;
-	inset-inline-end: 0;
+	right: 0;
 	bottom: 0;
-	inset-inline-start: 0;
+	left: 0;
 }
 .discussions_forumlist_linkoverlay img {
 	width: 100%;
@@ -252,7 +252,7 @@ body > div.forum_comment_action_menu { background: #172436 !important; padding: 
 	margin-top: 20px;
 }
 .discussions_view_more_link {
-	float: inline-end;
+	float: right;
 	line-height: 22px;
 }
 .discussions_view_more_link a {
@@ -316,11 +316,11 @@ a.recent_game_discussion.last
 	margin-inline-end: 0;
 }
 .recent_game_discussion .playerAvatar {
-	float: inline-start;
+	float: left;
 	margin-inline-end: 8px;
 }
 .recent_game_discussion .recent_game_discussions_unread_indicator {
-	float: inline-end;
+	float: right;
 	margin-inline-start: 8px;
 
 	height: 40px;
@@ -336,3 +336,292 @@ a.recent_game_discussion.last
 .discussions_header a.group_tab:hover { background: #454545 !important; }
 .discussions_header a.group_tab.active, .discussions_header a.group_tab.active:hover { background: linear-gradient(#57749E 5%, #364963 95%) !important; }
 .discussions_header a.group_tab > span { display: inline; padding: 0 !important; height: auto; line-height: inherit; background: none !important; color: inherit; border: 0; }
+
+/* Steam Discussions forum lists: the rest of Valve's discussions.css rules the theme has no equivalent for */
+.steam_discussions_moderationdisclaimer {
+	color: #8F98A0;
+	font-size: 12px;
+}
+.discussions_frame_header {
+	padding-top: 18px;
+}
+.discussions_frame_header h1 {
+	color: #fffffa;
+			font-family: "Motiva Sans", Sans-serif;
+		font-weight: 300; 
+
+			font-weight: normal;
+	font-size: 26px;
+	margin: 0;
+}
+.discussions_breadcrumbs {
+	margin-bottom: 0px;
+}
+.discussions_tab_message {
+	float: left;
+	margin-top: 9px;
+	padding-inline-start: 14px;
+	line-height: 26px;
+}
+.discussions_link_icon.moderators {
+	background-position: 0 -32px;
+}
+.discussions_game_ctn {
+	margin-bottom: 32px;
+}
+.discussions_game_header .discussions_game_logo {
+	float: left;
+	margin-inline-end: 13px;
+}
+.discussions_game_header .discussions_game_logo, .discussions_game_header .discussions_game_logo img {
+	width: 120px;
+	height: 45px;
+}
+.discussions_game_header .discussions_game_discussioncount {
+	float: right;
+	line-height: 16px;
+	font-size: 12px;
+	color: #8e8e8e;
+	padding-top: 6px;
+
+	text-align: end;
+}
+.discussions_game_discussioncount .discussions_total_count {
+	color: #e1e1e1;
+	font-size: 14px;
+}
+.rightbox .content.discussions_recentlyplayedbox {
+	padding-top: 0px;
+}
+.discussions_game_controls {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 16px;
+	padding-bottom: 32px;
+}
+.discussions_game_searchoption {
+	flex: 1 0 200px;
+}
+div.quicklistselect
+{
+	position: relative;
+	display: inline-block;
+	cursor: pointer;
+	width: 269px;
+	height: 30px;
+	line-height: 30px;
+	color: white;
+	font-size: 12px;
+	border-radius: 3px;
+	background-color: #424242;
+	border: 1px solid #535455;
+	text-align: start;
+	text-transform: uppercase;
+
+	margin-inline-start: 12px;
+}
+div.quicklistselect_options {
+	text-align: start;
+	width: 269px;
+	line-height: 26px;
+	color: white;
+	font-size: 12px;
+	background-color: #424242;
+	border: 1px solid #535455;
+	cursor: pointer;
+	text-transform: uppercase;
+	z-index: 3;
+}
+div.quicklistselect #quicklistselect_arrow {
+	position: absolute;
+	right: 4px;
+	top: 5px;
+	width: 17px;
+	height: 20px;
+	background-image: url( 'https://community.akamai.steamstatic.com/public/images/sharedfiles/workshop_dateselect_arrow.png' );
+	background-repeat: no-repeat;
+	background-position: top center;
+}
+div.quicklistselect #quicklistselect_active
+{
+	cursor: pointer;
+}
+div.quicklistselect #quicklistselect_activestats
+{
+	background-color: #719F33;
+	color: #ffffff;
+	border-bottom: 1px solid #707070;
+}
+.report_secondary_links {
+	font-size: 12px;
+}
+.report_secondary_links a {
+	color: #999999;
+}
+.report_secondary_links a:hover {
+	color: #ffffff;
+	text-decoration: underline;
+}
+.report_row {
+	padding: 3px 2px;
+	margin-bottom: 4px;
+	background: rgba(0, 0, 0, 0.2);
+}
+.report_row .report_icons {
+	float: left;
+	padding: 8px 8px;
+	font-size: 16px;
+	line-height: 20px;
+	width: 73px;
+}
+.report_row .report_icons img {
+	vertical-align: middle;
+}
+.report_row .report_author {
+	float: left;
+	width: 160px;
+	margin-inline-end: 8px;
+}
+.report_row .report_content {
+}
+.report_row .report_reporter {
+	float: right;
+	width: 160px;
+}
+.report_reporter .report_content_line1 {
+	font-size: 12px;
+	line-height: 18px;
+}
+.report_content_line1, .report_content_line2 {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.report_content_line1 {
+	font-size: 16px;
+	margin-bottom: 4px;
+}
+.report_content_line2 {
+	font-size: 12px;
+}
+.report_comment {
+	width: 650px;
+}
+.forum_report.withpost {
+	padding-bottom: 12px;
+	border-bottom: 1px solid #00adee;
+	margin-bottom: 12px;
+}
+.forum_report.withpost .report_row {
+	background: rgba( 80, 121, 173, 0.1);
+}
+.wordfilter_status {
+	font-size: 16px;
+	margin: 12px;
+	color: #ffffff;
+}
+.wordfilter_status.wordfilter_status_error {
+	color: #ff0000;
+}
+table.wordfilter_table {
+	border-collapse: collapse;
+	width: 100%;
+}
+.wordfilter_table th {
+	padding-inline-end: 10px;
+}
+.wordfilter_table td {
+	padding-inline-start: 2px;
+	padding-inline-end: 2px;
+}
+tr.wordfilter_row.inactive *.apply_inactive {
+	opacity: .3;
+}
+tr.wordfilter_row:hover {
+	background-color: #3C3C3D;
+}
+tr.wordfilter_row.begin_group {
+	border-top: 1px solid #8F98A0;
+}
+td.wordfilter_word {
+	color: #ffffff;
+	word-break: break-all;
+	word-wrap: break-word;
+}
+td.wordfilter_word:before {
+  content: '';
+  display: block;
+  width: 200px;
+}
+td.wordfilter_word_already_filtered {
+	color: #ffa500;
+}
+td.wordfilter_word_broken a {
+	color: #bf4640;
+}
+.wordfilter_hidden {
+	display: none;
+}
+td.wordfilter_action a {
+	color: #828282;
+	text-decoration: underline;
+}
+td.wordfilter_action a:hover {
+	color: #ffffff;
+	text-decoration: underline;
+}
+.wordfilter_addword_container {
+	background-color: rgba( 0, 0, 0, 0.2 );
+	padding: 15px;
+}
+.wordfilter_addword_header {
+	font-size: 11px;
+	color: #8f98a0;
+	text-transform: uppercase;
+	padding-bottom: 5px;
+}
+.wordfilter_addword_options {
+	float: right;
+}
+.wordfilter_testword_container {
+	margin: 30px 0 0 0;
+}
+.wordfilter_import_succeeded {
+}
+.wordfilter_import_failed {
+	color: #bf4640
+}
+.wordfilter_sync_delete > div > span {
+	display: inline-block;
+	cursor: pointer;
+	width: 12px;
+	height: 12px;
+	margin-block: 3px 4px;
+	margin-inline: 5px 0;
+	vertical-align: top;
+	background-image: url( '/store/public/images/v6/delete_search_term.png' );
+	margin-inline-start: 5px;
+}
+.moderator_list_group {
+	max-width: 898px;
+	margin-bottom: 18px;
+}
+.moderator_list_group p {
+	line-height: 18px;
+	margin-top: 0;
+}
+.moderator_list {
+	padding-top: 12px;
+}
+.report_search_form_box {
+	background: rgba( 0, 0, 0, 0.2 );
+	padding: 15px;
+}
+.report_search_form_input {
+	float: left;
+	margin-inline-end: 10px;
+}
+
+.discussions_forumlist_icon { float: left; width: 44px; line-height: 60px; text-align: center; }
+.discussions_forumlist_icon img { vertical-align: middle; }

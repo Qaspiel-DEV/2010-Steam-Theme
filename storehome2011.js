@@ -63,7 +63,14 @@
 #st11 .sp img{width:100%;height:auto;aspect-ratio:306/115;object-fit:cover;display:block}
 #st11 .tag{float:right;margin-top:4px;font:11px Tahoma,Arial}#st11 .tag b{background:#4c6b22;color:#fff;padding:2px 4px}#st11 .tag s{background:#000;color:#626366;padding:2px 4px}#st11 .tag u{background:#000;color:#d6d7d8;padding:2px 4px;text-decoration:none}
 `;
-  function fmt(c, cur) { try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur || 'USD' }).format(c / 100); } catch (e) { return (c / 100).toFixed(2); } }
+  // the feeds follow the account's store country (as the rest of the page does) instead of whatever the session happens to guess
+  function ACC() { try { var c = JSON.parse(document.getElementById('application_config').getAttribute('data-userinfo') || '{}').country_code; return c ? '&cc=' + encodeURIComponent(c) : ''; } catch (e) { return ''; } }
+  // prices are written the way Steam writes them for the currency the store sends (CDN$ 12.99, A$ 12.99, $12.99, €12.99), not in the browser's own style
+  var DOLLARS = { CAD: 'CDN$ ', AUD: 'A$ ', NZD: 'NZ$ ', MXN: 'Mex$ ', HKD: 'HK$ ', TWD: 'NT$ ', SGD: 'S$ ' };
+  function fmt(c, cur) {
+    cur = cur || 'USD'; var n = c / 100;
+    try { var s = new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' }).format(n); return DOLLARS[cur] ? DOLLARS[cur] + s.replace(/^[^0-9-]*/, '') : s; } catch (e) { return n.toFixed(2); }
+  }
   function price(i) { if (i.final_price == null || (i.final_price === 0 && !i.discounted)) return i.final_price === 0 ? 'Free to Play' : ''; return fmt(i.final_price, i.currency); }
   function tag(i) { return i.discounted ? '<span class="tag"><b>-' + i.discount_percent + '%</b><s>' + fmt(i.original_price, i.currency) + '</s><u>' + fmt(i.final_price, i.currency) + '</u></span>' : ''; }
   function link(i) { return '/app/' + i.id + '/'; }
@@ -203,7 +210,7 @@ function S11block(ids) {
     })).then(function () { return bad; });
   });
 }  function start() {
-    Promise.all([fetch('/api/featuredcategories/?l=english', { credentials: 'include' }).then(function (r) { return r.json(); }), fetch('/api/featured/?l=english', { credentials: 'include' }).then(function (r) { return r.json(); })]).then(function (r) {
+    Promise.all([fetch('/api/featuredcategories/?l=english' + ACC(), { credentials: 'include' }).then(function (r) { return r.json(); }), fetch('/api/featured/?l=english' + ACC(), { credentials: 'include' }).then(function (r) { return r.json(); })]).then(function (r) {
       var ids = []; (function w(o) { if (Array.isArray(o)) o.forEach(w); else if (o && typeof o === 'object') { if (typeof o.id === 'number' && o.name) ids.push(o.id); for (var k in o) w(o[k]); } })(r);
       return S11block(ids).then(function (bad) { (function f(o) { if (Array.isArray(o)) { for (var i = o.length - 1; i >= 0; i--) { if (o[i] && typeof o[i] === 'object' && typeof o[i].id === 'number' && o[i].name && bad[o[i].id]) o.splice(i, 1); else f(o[i]); } } else if (o && typeof o === 'object') for (var k in o) f(o[k]); })(r); return r; });
     }).then(function (r) {

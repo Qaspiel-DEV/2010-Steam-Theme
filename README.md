@@ -34,6 +34,16 @@ Layout, fonts, spacing and colours were measured against Valve's own "A Brand Ne
 
 Everything the theme needs is inside that one folder (images, scripts, stylesheets, the 2014 layouts). Nothing else has to be installed.
 
+## Your own settings
+
+The theme takes your preferences from your own Steam account and client, so nothing in it is set up for one person:
+
+- **Store**: your account's store country and currency (prices are written the way Steam writes them, for example CDN$ 12.99), your hidden content descriptors, and your own wishlist, cart and age settings.
+- **Library**: Steam's own *Show game icons in the left column* setting (Settings > Library) controls the icons in the list, on the game page and in the Grid view. Your view (Grid or List), zoom, sort order and last game are remembered on your own PC.
+- **Overlay and screenshots**: your own friends, achievements, news and screenshots.
+
+In Steam Settings > Millennium, the options that let themes inject style sheets and scripts must stay on (they are on by default). The theme is built and tested with Millennium 3.8.
+
 ## Options
 
 Steam Settings > Millennium > Themes > 2010 Steam Theme (the cog next to the theme):

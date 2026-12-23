@@ -52,7 +52,7 @@
 `;
   var st = document.createElement('style'); st.textContent = CSS; (document.head || document.documentElement).appendChild(st);
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var base = 'tags=' + g[0] + '&category1=998', CC = 'US', TOK = '', NAMES = null, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], NEWL = null;
+  var base = 'tags=' + g[0] + '&category1=998', CC = 'US', EXC = [], TOK = '', NAMES = null, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], NEWL = null;
   function q(extra, count, start) { start = start || 0; var b0 = Math.floor(start / 25) * 25, off = start - b0; return fetch('/search/results/?query=&infinite=1&force_infinite=1&count=25&start=' + b0 + '&' + extra, { credentials: 'include' }).then(function (r) { return r.json(); }).then(function (j) { var d = new DOMParser().parseFromString('<div>' + j.results_html + '</div>', 'text/html'); return { total: j.total_count || 0, rows: [].slice.call(d.querySelectorAll('a.search_result_row')).slice(off, off + count).map(parse) }; }); }
   function parse(a) {
     var id = (a.getAttribute('data-ds-appid') || '').split(',')[0], f = a.querySelector('.discount_final_price'), o = a.querySelector('.discount_original_price'), d = a.querySelector('.discount_block');
@@ -72,7 +72,7 @@
     var ac = document.getElementById('application_config'); if (!ac) return false;
     try {
       var h = JSON.parse(ac.getAttribute('data-ch_hub_data')), tt = JSON.parse(ac.getAttribute('data-ch_title_data') || '{}'), u = JSON.parse(ac.getAttribute('data-userinfo') || '{}');
-      TOK = JSON.parse(ac.getAttribute('data-store_user_config')).webapi_token || ''; CC = u.country_code || 'US';
+      TOK = JSON.parse(ac.getAttribute('data-store_user_config')).webapi_token || ''; CC = u.country_code || 'US'; EXC = Array.isArray(u.excluded_content_descriptors) ? u.excluded_content_descriptors : [];
       if (h.strHubType === 'tags' && h.nTagID) HUB = { type: 'tags', tag: h.nTagID };
       else if (h.strHubType === 'category' && h.strCategory) HUB = { type: 'category', cat: h.strCategory, tag: 0 };
       else if (h.strHubType === 'adultonly') HUB = { type: 'adultonly', cat: '', tag: 0 };
@@ -81,7 +81,7 @@
     } catch (e) { return false; }
   }
   function tagNames() { if (NAMES) return Promise.resolve(NAMES); return fetch('/tagdata/populartags/english').then(function (r) { return r.json(); }).then(function (a) { NAMES = {}; a.forEach(function (x) { NAMES[x.tagid] = x.name; }); return NAMES; }).catch(function () { return (NAMES = {}); }); }
-  function hubQs(flavor, start, count) { return 'cc=' + CC + '&l=english&rgExcludedContentDescriptors[]=3&flavor=' + flavor + '&start=' + start + '&count=' + count + '&return_capsules=true&strContentHubType=' + HUB.type + (HUB.type === 'tags' ? '&nContentHubTagID=' + HUB.tag : HUB.type === 'adultonly' ? '' : '&strContentHubCategory=' + encodeURIComponent(HUB.cat)) + '&bContentHubDiscountedOnly=false&strSectionFilter=' + encodeURIComponent(JSON.stringify({ type: 0, bNegated: true, rgSubexpressions: [{ type: 7, value: 'dlc' }] })) + '&bAllowDemos=false'; }
+  function hubQs(flavor, start, count) { return 'cc=' + CC + '&l=english' + EXC.map(function (d) { return '&rgExcludedContentDescriptors[]=' + d; }).join('') + '&flavor=' + flavor + '&start=' + start + '&count=' + count + '&return_capsules=true&strContentHubType=' + HUB.type + (HUB.type === 'tags' ? '&nContentHubTagID=' + HUB.tag : HUB.type === 'adultonly' ? '' : '&strContentHubCategory=' + encodeURIComponent(HUB.cat)) + '&bContentHubDiscountedOnly=false&strSectionFilter=' + encodeURIComponent(JSON.stringify({ type: 0, bNegated: true, rgSubexpressions: [{ type: 7, value: 'dlc' }] })) + '&bAllowDemos=false'; }
   function hubIds(flavor, start, count) { return fetch('/saleaction/ajaxgetsaledynamicappquery?' + hubQs(flavor, start, count), { credentials: 'include' }).then(function (r) { return r.json(); }).then(function (j) { if (j.success != 1) throw new Error('hub'); return j; }); }
   function items(ids) {
     return tagNames().then(function (nm) {

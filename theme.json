@@ -2,7 +2,7 @@
     "name": "2010 Steam Theme",
     "author": "Qaspiel-DEV",
     "target": "Desktop",
-    "version": "2.3",
+    "version": "2.4",
     "description": "Steam as it looked in 2010-2014, rebuilt on today's client. Based on Classic Steam Library by naii_.",
     "manifest_version": 9,
     "tabs": {

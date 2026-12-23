@@ -309,7 +309,7 @@ if (document.title == 'Steam') {
 })();
 // 2010 SHOW dropdown above the left sidebar: All Games / Recently Played / Ready to Play. It drives Steam's own two toggle buttons (sort by recent, ready to play), which stay hidden.
 (function () {
-  if (document.title !== 'Steam') return;
+  if (document.title !== 'Steam' && document.title !== 'Steam Games List') return;
   var opts = [['All Games', 0, 0], ['Recently Played', 1, 0], ['Installed', 0, 1]], dd = document.createElement('div'), menu = document.createElement('div');
   dd.id = 'st11show'; dd.innerHTML = '<span class="sl">SHOW</span><span class="sv"></span><i></i>';
   menu.id = 'st11showmenu'; menu.innerHTML = opts.map(function (o, i) { return '<div data-i="' + i + '">' + o[0] + '</div>'; }).join('');
@@ -851,7 +851,7 @@ document.addEventListener('scroll', function () {
 // had TODAY, THIS WEEK, THIS MONTH, PREVIOUSLY; PREVIOUSLY is broken down by year here). The list's own rows (visibleRows) are regrouped, the "All" header of the
 // All Games view is dropped, and each header after the first gets a 10px gap above it. Counts are not shown on headers (CSS).
 (function () {
-	if (document.title !== 'Steam') return;
+	if (document.title !== 'Steam' && document.title !== 'Steam Games List') return;
 	var collapsed = {}, GAP = 15.9;
 	function fib(el) { var k = Object.keys(el).filter(function (x) { return x.indexOf('__reactFiber') === 0; })[0]; return k && el[k]; }
 	function findInst() {
@@ -994,4 +994,14 @@ document.addEventListener('scroll', function () {
   if (document.getElementById('st11ssjs')) return;
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = B + 'screenshots2010.css'; l.id = 'st11sscssl'; (document.head || document.documentElement).appendChild(l);
   var s = document.createElement('script'); s.src = B + 'screenshots2010.js'; s.id = 'st11ssjs'; (document.head || document.documentElement).appendChild(s);
+})();
+
+/* Small Mode (View > Small Mode) is the same window with the navigation row removed: mark it, so the stylesheet can lay it out like the 2014 client's mini games list */
+(function () {
+  if (window.__st11sm) return; window.__st11sm = 1;
+  function chk() {
+    var h = document.querySelector('.d6lC1DgobB8-');
+    document.documentElement.classList.toggle('st11small', !!h && !h.querySelector('.AvYYV-KXj-0-'));
+  }
+  setInterval(chk, 400); chk();
 })();

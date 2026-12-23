@@ -1911,19 +1911,20 @@ div.profile_page.has_profile_background.full_width_background .profile_animated_
 	background: none;
 }
 
-/* Profile header and right column, as in Valve's current profile stylesheet. The mobile copy of the summary is always hidden (the page uses the desktop
-   layout), the summary text is clipped to its box, and the right column gets its translucent panel so its text reads over custom backgrounds. */
+/* Profile header. The mobile copy of the summary is always hidden (the page uses the desktop layout) and the summary text is clipped to its box. */
 .profile_header_summary { overflow: hidden; white-space: wrap; }
 .profile_header_summary.mobile { display: none !important; }
 .profile_header .profile_summary { text-wrap: wrap; overflow-wrap: break-word; }
 .profile_header .profile_summary.noexpand { height: 76px; }
 .profile_summary_modal_desc { padding-bottom: 20px; }
 .profile_summary_modal.viewing_own_profile { padding: 10px; border: 1px solid #ffffff; font-style: italic; }
-.profile_rightcol {
-	background-color: #101214;
-	background-color: rgba( 0, 0, 0, 0.3 );
-	backdrop-filter: blur(20px);
-	padding: 10px;
-	border-radius: 3px;
+
+/* Profiles with a custom background use the same dark content column as every other profile, so the page looks the same whatever the background. */
+.profile_content.has_profile_background {
+	background-image: url( 'https://millennium.host/v1/themes/2010-Steam-Theme/comm2014/img/images/profile/profile_content_bg.png' );
+	background-position: center;
+	background-repeat: repeat-y;
+	margin-top: 0;
+	padding-top: 0;
+	overflow: visible;
 }
-.private_profile .profile_rightcol { background-color: transparent; }

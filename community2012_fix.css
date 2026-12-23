@@ -708,3 +708,464 @@ div.quicklistselect div.option img, div.quicklistselect_options div.option img {
 .workshop_browse_menu_area .workshop_browse_tab.active, .workshop_browse_menu_area .workshop_browse_tab.active:hover { background: linear-gradient(#57749E 5%, #364963 95%); }
 .workshop_browse_menu_area .workshop_browse_tab a, .workshop_browse_menu_area .workshop_browse_tab a.dropdown { display: inline-block; padding: 0 !important; margin: 0 !important; height: 26px; line-height: 26px; color: #dadada !important; font-size: 14px; text-decoration: none; }
 .workshop_browse_menu_area .workshop_browse_tab a.dropdown { padding-right: 14px !important; background-position: right center; }
+
+/* the Workshop's Browse / Your Items dropdowns (today's navContent popover) in the theme's popup menu look */
+.navContent { background: #3b3938 !important; border: 1px solid #82807c !important; padding: 2px 0; box-shadow: 2px 3px 8px rgba(0,0,0,0.6); color: #e5e4dc; }
+.navContent a { display: block !important; padding: 5px 12px; color: #e5e4dc !important; font-size: 12px; font-weight: normal; line-height: normal; text-decoration: none; white-space: nowrap; }
+.navContent a:hover { background-color: #212d3d; color: #fff !important; text-decoration: none; }
+.navContent hr { margin: 3px 0; border: 0; border-top: 1px solid #5a5856; height: 0; }
+
+/* workshop item grid: every row starts on a new line even when a title (Cyrillic, CJK) makes one item a few pixels taller */
+.workshopItem.left { clear: left; }
+
+/* Workshop collection and item pages: rules from Valve's workshop.css / workshop_itemdetails.css for classes the 2012 stylesheets lack */
+#SubscribeItemBtn:hover .subscribeIcon
+{
+	background-position: 0px -30px;
+}
+.subscribeIcon, .unsubscribeIcon, .duplicateCollectionIcon
+{
+	position: absolute;
+	top: 0px;
+	left: 8px;
+	height: 30px;
+	width: 16px;
+	background-image:url('https://community.akamai.steamstatic.com/public/images/sharedfiles/ico_subscribe_tiled.png');
+	background-position: 0px 0px;
+	background-repeat: no-repeat;
+}
+.unsubscribeIcon
+{
+	background-position: 0px -90px;
+}
+.duplicateCollectionIcon {
+	background: url( 'https://community.akamai.steamstatic.com/public/shared/images/buttons/icons_16.png?v=5' );
+	background-position: 1392px 0px;
+	height: 16px;
+	width: 16px;
+	top: 7px;
+}
+#SubscribeItemBtn.toggled .subscribeIcon
+{
+	background-position: 0px -60px;
+}
+#SubscribeItemBtn.toggled:hover .subscribeIcon
+{
+	background-position: 0px -90px;
+}
+.collectionTopNoBackgroundImage
+{
+	position: relative;
+}
+.collectionTopContents
+{
+	position: relative;
+	padding-left: 21px;
+}
+.collectionNotifications
+{
+	position: relative;
+}
+.collectionHeader
+{
+	position: relative;
+	background: #1b1b1b;
+	background: rgba(27,27,27,.8);
+	min-height: 68px;
+	padding-bottom: 4px;
+	width: 100%;
+}
+.collectionHeaderContent
+{
+	position: relative;
+	padding-left: 16px;
+	padding-top: 16px;
+}
+.collectionHighlightVideoEdit .general_btn
+{
+	position: relative;
+	color: black;
+	background-color: white;
+	margin-left: 145px;
+	margin-top: 130px;
+}
+.collectionEditCancel .general_btn
+{
+	position: relative;
+	top: 20px;
+	display: inline;
+	padding-left: 25px;
+	padding-right: 25px;
+	color: black;
+	background-color: white;
+}
+.collectionBackgroundImageEditContents .general_btn
+{
+	margin-top: 5px;
+	float: left;
+	color: black;
+	background-color: #ffffff;
+}
+.collectionControls
+{
+	margin-bottom: 20px;
+}
+.parentCollection .fileRating
+{
+	margin-top: 0px;
+}
+.childCount
+{
+	color: #939393;
+}
+.collectionChildren
+{
+	padding-top: 5px;
+}
+.collectionChildren .collections .workshopItem {
+	width: unset;
+	margin-left: 15px;
+}
+.collectionChildren .collections .workshopItem:nth-child(3n-2) {
+	margin-left: 0px;
+}
+.subscribeCollection
+{
+	padding: 10px;
+	background-color: rgba( 0, 0, 0, 0.2 );
+	display: flex;
+}
+.collectionItemAuthor
+{
+	font-size: 12px;
+	color: #95afcb;
+
+	border-radius: 3px;
+	-moz-border-radius: 3px;
+	margin-right: 4px;
+	text-decoration: none;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	max-width: 200px;
+	float: left;
+	margin-top: 3px;
+}
+.collectionItemAuthor a
+{
+	color: #66c0f4;
+	text-decoration: none;
+	padding: 3px 6px 2px 6px;
+	background-color: rgba( 102, 192, 244, 0.4 );
+	line-height: 20px;
+}
+.collectionItemAuthor:hover a
+{
+	color: white;
+	background-color: rgba( 102, 192, 244, 1 );
+}
+.collectionItem
+{
+	position: relative;
+	background-color: rgba( 84, 133, 183, 0.2);
+	margin-top: 2px;
+	display: flex;
+}
+.collectionItem .workshopItem
+{
+	height: 100px;
+	width: 100px;
+	min-height: 100px;
+	margin-bottom: 5px;
+}
+.collectionItem .workshopItemPreviewHolder
+{
+	height: 100px;
+	width: 100px;
+}
+.collectionItem .workshopItemTitle
+{
+	padding-top: 13px;
+	font-size: 16px;
+	font-weight: normal;
+}
+.collectionItem .workshopItemPreviewImage
+{
+	width: 100px;
+	max-height: 100px;
+}
+.collectionItemDetails
+{
+	margin-left: 10px;
+	margin-right: 10px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.workshopItemAuthor
+{
+	font-size: 12px;
+}
+.collectionItem .subscriptionControls
+{
+	margin-right: 10px;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	flex: 1;
+}
+.collectionItem .general_btn.subscribe
+{
+	padding-right: 4px;
+	background-image: url( https://community.akamai.steamstatic.com/public/images/sharedfiles/btn_green.png);
+	color: #ffffff
+}
+.collectionItem .general_btn.subscribe:hover .subscribeIcon
+{
+	background-position: 0px -30px;
+}
+.collectionItem .subscribeIcon
+{
+	position: absolute;
+	top: 0px;
+	left: 8px;
+	height: 30px;
+	width: 16px;
+	background-image:url('https://community.akamai.steamstatic.com/public/images/sharedfiles/ico_subscribe_tiled.png');
+	background-position: 0px 0px;
+	background-repeat: no-repeat;
+}
+.collectionItem .general_btn.subscribe.toggled .subscribeIcon
+{
+	background-position: 0px -60px;
+}
+.collectionItem .general_btn.subscribe.toggled:hover .subscribeIcon
+{
+	background-position: 0px -90px;
+}
+.collection#profileBlock {
+	padding-left: 0px;
+}
+.game_area_already_owned_btn .subscribeIcon {
+	top: auto;
+}
+.detailBox .btn_grey_black {
+	margin-bottom: 16px;
+}
+.detailBox h1,h3
+{
+	color: #67c1f5;
+	font-weight: normal;
+}
+.detailBox P
+{
+	margin-top: 6px;
+	font-size: 14px;
+	line-height: 19px;
+	color: #bfc3c7;
+}
+.detailBox ul, .detailBox ol
+{
+	font-size: 14px;
+	line-height: 19px;
+	margin-bottom: 8px;
+}
+.detailBox h3
+{
+	font-size: 17px;
+	font-weight: normal;
+	margin-bottom: 0px;
+	margin-top: 24px;
+}
+.detailBox h1
+{
+	font-size: 24px;
+}
+.rightDetailsBlock a
+{
+	font-size: 14px;
+}
+.rightDetailsBlock hr {
+	margin-top: 10px;
+	margin-bottom: 10px;
+	background-color: #1f2c41;
+	color: transparent;
+	height: 1px;
+	border-style: none;
+}
+.rightDetailsBlock label:hover {
+	color: #66c0f4;
+	cursor: pointer;
+}
+.workshopItemTitle:hover {
+	text-decoration: none;
+}
+.sharedfiles_item_page_header .breadcrumbs,
+.breadcrumbs
+{
+	text-decoration: none;
+	text-align: start;
+	max-width: 948px;
+	padding: 20px 0 0 0;
+	margin: 0 auto;
+	width: 100%;
+}
+.sharedfiles_item_page_header .breadcrumbs,
+.sharedfiles_item_page_header .breadcrumbs a,
+.breadcrumbs,
+.breadcrumbs a{
+	font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+	color: #8f98a0;
+	font-size: 12px;
+}
+.sharedfiles_item_page_header .breadcrumbs a:hover,
+.breadcrumbs a:hover{
+	color: #ffffff;
+	text-decoration: none;
+}
+.workshopItemAuthorName a {
+	color: #8F98A0;
+}
+.workshopItemAuthorName a:hover {
+	color: #66C0F4;
+}
+
+/* more Workshop item/collection page rules from Valve's stylesheets */
+.workshopItemDetails {
+	position: relative;
+	margin-top: 30px;
+	padding-bottom: 20px;
+}
+.general_btn.subscribe
+{
+	position: relative;
+	height: 30px;
+	padding: 0px;
+	padding-left: 28px;
+	padding-right: 12px;
+	background-repeat: no-repeat;
+	display: inline-block;
+	line-height: 30px;
+}
+.general_btn.subscribe:hover
+{
+	text-decoration: none;
+	background-color: #97C0E3;
+	color: #3C3D3E;
+}
+.workshopItemDescriptionForCollection
+{
+	font-size:14px;
+	word-wrap:break-word;
+	margin-top: 10px;
+}
+.workshopItemAuthorName
+{
+	color: white;
+}
+.workshopItemShortDesc
+{
+	padding-top: 10px;
+	font-size: 14px;
+	line-height: 15px;
+	max-height: 15px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.workshopItem > a {
+	display: block;
+}
+.workshopItemDescription img {
+		max-width: 630px;
+	}
+.sharedfiles_item_page_header { width: 948px; margin: 0 auto; }
+
+#SubscribeItemBtn { position: relative; }
+.btn_medium > span.subscribeText { padding-left: 35px; }
+
+/* Workshop item media gallery (main picture, thumbnail strip and the blue selector) */
+.highlight_overflow {
+	overflow: hidden;
+	max-width: 636px;
+	position: relative;
+	margin-top: 5px;
+
+}
+#highlight_strip_bg {
+	position: relative;
+	z-index: 4;
+	background:	rgba( 0, 0, 0, 0.5 );
+	margin-top: 1px;
+	padding-top: 7px;
+}
+#highlight_strip {
+	position: relative;
+	height: 71px;
+	margin-bottom: 0px;
+	width: 593px;
+	left: 7px;
+	z-index: 40;
+}
+#highlight_strip_scroll {
+	position: absolute;
+}
+.highlight_strip_item {
+	display: table-cell;
+	vertical-align: middle;
+	float: left;
+	height: 65px;
+	width: 116px;
+	cursor: pointer;
+	text-align: center;
+	margin-block: 0px;
+	margin-left: 0px; margin-right: 3px;
+	background-color: #000000;
+	position: relative;
+}
+.highlight_strip_item img.movie_thumb {
+	width: 87px;
+	height: 65px;
+}
+.highlight_movie_marker {
+	position: absolute;
+	top: 16px;
+	left: 42px;
+
+	width: 32px;
+	height: 32px;
+
+	background-image: url( https://community.akamai.steamstatic.com/public/images/sharedfiles/ico_game_highlight_video.png );
+}
+.highlight_strip_item img {
+	height: 65px;
+	max-width: 116px;
+}
+#highlight_selector_strip {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	width: 600px;
+	height: 77px;
+
+	overflow: hidden;
+	z-index: 30;
+}
+#highlight_selector_strip_scroll {
+	position: relative;
+	z-index: 30;
+}
+.highlight_selector {
+	position: absolute;
+	background-image: url( https://community.akamai.steamstatic.com/public/images/sharedfiles/game_highlight_activethumb_blue.png );
+	width: 116px;
+	height: 65px;
+	z-index: 50;
+	top: 0px;
+}
+.workshopItemPreviewImageEnlargeableContainer {
+
+}
+.highlight_ctn {
+	max-width: 638px;
+	width: 100%;
+}

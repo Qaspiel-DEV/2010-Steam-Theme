@@ -51,7 +51,7 @@
 	height: 126px;
 	position: absolute;
 	bottom: 42px;
-	inset-inline-end: 0px;
+	right: 0px;
 	background-image: url( 'https://community.fastly.steamstatic.com/public/shared/images/apphubs/bg_workshopitem.png' );
 	background-repeat: no-repeat;}
 .apphub_CardBG.workshop{background-image: url( 'https://community.fastly.steamstatic.com/public/shared/images/apphubs/bg_workshopitem.png?v=1' );}
@@ -59,8 +59,8 @@
 .apphub_NewsCardStats{display: flex;
 	position: absolute;
 	bottom: 15px;
-	inset-inline-end: 0px;}
-.apphub_CardContentGuideImage{float: inline-start;
+	right: 0px;}
+.apphub_CardContentGuideImage{float: left;
 	width: 64px;
 	height: 64px;
 	padding-inline-end: 10px;}
@@ -80,16 +80,16 @@
     color: #8c8b8a;}
 .apphub_UserReviewCardContent{padding: 10px;
 	position: relative;}
-.apphub_UserReviewCardContent .appSmallLogo{float: inline-start;
+.apphub_UserReviewCardContent .appSmallLogo{float: left;
 	padding-inline-end: 15px;
 	margin-bottom: 5px;}
-.apphub_UserReviewCardContent .reviewInfo{float: inline-start;
+.apphub_UserReviewCardContent .reviewInfo{float: left;
 	width: 300px;}
 .apphub_UserReviewCardStats{padding-top: 7px;
 	display: flex;}
 .apphub_CardContentMain .UserReviewCardContent_Footer{position: absolute;
 	width: 100%;
-	inset-inline-start: 0;
+	left: 0;
 	bottom: 0px;}
 .apphub_CardContentMain .UserReviewCardContent_Footer .gradient{background: -webkit-linear-gradient( top, rgba(13,19,27,0) 5%, rgba(13,19,27,1) 95%);
 	background: linear-gradient( to bottom, rgba(13,19,27,0) 5%, rgba(13,19,27,1) 95%);
@@ -112,7 +112,7 @@
 	padding: 5px 0 0 0;}
 .apphub_UserReviewCardContent .vote_header .hours{font-size: 12px;
 	color: #d6d7d8;}
-.apphub_UserReviewCardContent .vote_header .thumb{float: inline-start;
+.apphub_UserReviewCardContent .vote_header .thumb{float: left;
 	margin-inline-end: 10px;}
 .apphub_UserReviewCardContent .apphub_CardTextContent{line-height: 22px;
 	font-size: 14px;
@@ -794,7 +794,7 @@ a.persona.golden,
 	height: 100%;
 	position: absolute;
 	top: 0;
-	inset-inline-start: 0;
+	left: 0;
 	pointer-events: none;}
 .ugc.has_adult_content.dynamiclink_box::after{width: 88px;}
 .ugc .ugc_warning{display: none;}
@@ -802,7 +802,7 @@ a.persona.golden,
 	position: absolute;
 	width: 100%;
 	top: 0;
-	inset-inline-start: 0;
+	left: 0;
 	font-size: 0.75em;
 	vertical-align: top;
 	text-align: center;

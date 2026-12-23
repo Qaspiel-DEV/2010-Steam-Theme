@@ -45,8 +45,8 @@
       rows += '<div class="workshopBrowseRow">';
       for (var b = 0; b < 3; b++) {
         var it = items[a + b]; if (!it) break; var pos = ['left', 'middle', 'right'][b], href = 'https://steamcommunity.com/sharedfiles/filedetails/?id=' + it.publishedfileid, who = people[it.creator] || 'Unknown';
-        var star = it.star_rating ? it.star_rating : 0;
-        rows += '<div class="workshopItem ' + pos + '"><a href="' + href + '"><div class="workshopItemPreviewHolder"><img class="workshopItemPreviewImage" src="' + esc(it.preview_url ? it.preview_url + (/\?/.test(it.preview_url) ? '&' : '?') + 'imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true' : '') + '"></div></a>'
+        var star = it.star_rating > 0 ? it.star_rating : 0; /* -1 = not rated (collections) */
+        rows += '<div class="workshopItem ' + pos + '"><a href="' + href + '"><div class="workshopItemPreviewHolder"><img class="workshopItemPreviewImage" src="' + esc(it.preview_url ? it.preview_url + (/\?/.test(it.preview_url) ? '&' : '?') + 'imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true' : IMG + 'trans.gif') + '"></div></a>'
           + (star ? '<img class="fileRating" src="' + IMG + 'sharedfiles/' + star + '-star.png">' : '') + '<a href="' + href + '"><div class="workshopItemTitle ellipsis">' + esc(it.title) + '</div></a>'
           + '<div class="workshopItemAuthorName">by:&nbsp;<a href="https://steamcommunity.com/profiles/' + it.creator + '/myworkshopfiles/?appid=' + APP + '">' + esc(who) + '</a></div><div style="clear: both"></div></div>';
       }

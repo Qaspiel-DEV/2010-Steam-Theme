@@ -4,6 +4,7 @@
   if (window.__hub12) return;
   if (!/(^|\.)steamcommunity\.com$/.test(location.hostname)) return;
   if (!/^\/(app\/\d+|workshop|sharedfiles|discussions|games)(\/|$)/.test(location.pathname)) return;
+  if (/^\/workshop\/about(\/|$)/.test(location.pathname)) return; // today's React page (hashed styles, no 2012 equivalent): left as Valve draws it
   window.__hub12 = 1;
   if (/^\/(workshop\/browse\/?|app\/\d+\/workshop\/?)$/.test(location.pathname)) { var ws = document.createElement('script'); ws.src = 'https://millennium.host/v1/themes/2010-Steam-Theme/communityworkshop2012.js'; (document.head || document.documentElement).appendChild(ws); }
   var T = 'https://millennium.host/v1/themes/2010-Steam-Theme/', IMG = T + 'img2011/hub12/';

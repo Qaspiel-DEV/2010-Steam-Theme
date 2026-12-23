@@ -1188,3 +1188,7 @@ div.quicklistselect div.option img, div.quicklistselect_options div.option img {
 .apphub_UploadImageLink a.btn_medium { background: linear-gradient(#57749E 5%, #364963 95%); border-radius: 3px; padding: 0; }
 .apphub_UploadImageLink a.btn_medium > span { background: none; color: #fff; font-weight: 400; }
 
+
+/* Workshop front page: the 75px spacer was made for today's 102px banner; the 2012 banner is 135px, which left a gap above the tabs. The active tab is blue like the other tab rows */
+.homeTabSpacer { padding-top: 12px; }
+a.sectionTab.active, a.sectionTab.active:hover { background: linear-gradient(#57749E 5%, #364963 95%); color: #fff; }

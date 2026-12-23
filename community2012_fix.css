@@ -328,41 +328,12 @@ a.recent_game_discussion.last
 
 	padding: 0px 8px;
 }
-.group_tabs .responsive_hidden {
-	align-items: end;
-	border-bottom: 5px solid #417B9C;
-	display: flex;
-	flex-direction: row;
-	gap: 5px;
-}
-.group_tab {
-	background-color: rgba( 0, 0, 0, 0.5 );
-	border-radius: 2px 2px 0 0;
-	color: #dadada;
-	display: inline-block;
-	height: 29px;
-	line-height: 29px;
-	padding-inline: 12px;
-}
-a.group_tab:hover {
-	background-color: rgba( 102, 192, 244, 0.8 );
-	color: #ffffff;
-}
-.group_tab.active {
-	margin-top: 0px;
-	height: 34px;
-	padding: 0;
-	text-decoration: none;
-	border: none;
 
-	background: #417B9C; 
-	background: -webkit-linear-gradient( top, #5AA9D6 5%, #417B9C 95%);
-	background: linear-gradient( to bottom, #5AA9D6 5%, #417B9C 95%);
-}
-.group_tab.active > span {
-	border-radius: 2px 2px 0 0;
-	color: #ffffff;
-	height: 35px;
-	line-height: 36px;
-	padding: 0 19px;
-}
+/* tabs on the Discussions pages use the same design as the hub tabs (apphub_sectionTab): flat grey tabs, the active one in the blue tab art, a 5px bar underneath */
+.discussions_header.responsive_hidden { display: flex; flex-direction: row; align-items: flex-end; gap: 0; border-bottom: 5px solid #364963; padding-left: 5px; margin-bottom: 16px; }
+.discussions_header a.group_tab { position: relative; display: block; float: none; margin: 4px 0 0 5px; padding: 0 12px; height: 26px; line-height: 26px; color: #dadada; background: #3A3A3A; border-radius: 2px 2px 0 0; text-decoration: none; font-size: 14px; }
+.discussions_header a.group_tab:first-child { margin-left: 0; }
+.discussions_header a.group_tab:hover { background: #454545; color: #dadada; }
+.discussions_header a.group_tab.active, .discussions_header a.group_tab.active:hover { margin-top: 0; height: 30px; line-height: 30px; padding: 0 20px; margin-bottom: -1px; color: #fff; background: url(https://millennium.host/v1/themes/2010-Steam-Theme/img2011/hub12/shared/apphubs/tab_active_blue.png) 0 0 repeat-x; border-radius: 0; }
+.discussions_header a.group_tab.active::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 36px; background: url(https://millennium.host/v1/themes/2010-Steam-Theme/img2011/hub12/shared/apphubs/tab_active_blue.png) no-repeat top right; }
+.discussions_header a.group_tab > span { display: inline; padding: 0; height: auto; line-height: inherit; background: none; color: inherit; }

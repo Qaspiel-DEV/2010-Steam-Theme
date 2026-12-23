@@ -319,7 +319,9 @@ if (document.title == 'Steam') {
   var idx = +localStorage.getItem('st11_show') || 0; window.__st11show = idx;
   function cur() { return idx; }
   function refresh() {
-    dd.querySelector('.sv').textContent = opts[idx][0].toUpperCase(); [].forEach.call(menu.children, function (c, k) { c.classList.toggle('on', k === idx); });
+    // Small Mode: the 2014 mini games list had its filter menu as a plain button (ALL GAMES / RECENT / INSTALLED) with no SHOW label
+    var small = document.documentElement.classList.contains('st11small'), nm = function (k) { return small && k === 1 ? 'Recent' : opts[k][0]; };
+    dd.querySelector('.sv').textContent = nm(idx).toUpperCase(); [].forEach.call(menu.children, function (c, k) { c.classList.toggle('on', k === idx); c.textContent = nm(k); });
     var s = state(), b = btns();  // keep Steam's own two toggles in step with the choice (they filter the sidebar list)
     if (s && !refresh.busy && (s[0] !== opts[idx][1] || s[1] !== opts[idx][2])) { refresh.busy = 1; if (s[0] !== opts[idx][1]) b[0].click(); if (s[1] !== opts[idx][2]) b[1].click(); setTimeout(function () { refresh.busy = 0; }, 600); }
   }

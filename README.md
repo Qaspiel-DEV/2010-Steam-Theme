@@ -2,7 +2,9 @@
 
 Steam as it looked from 2010 to 2014, rebuilt on top of today's Steam client with [Millennium](https://steambrew.app/).
 
-The Library (game list, game pages, Recent News, Friends and Achievements boxes, SHOW menu, Grid and List views), the Store, the Community pages and the web toolbar are restyled to match the "A Brand New Steam" client and its 2014 successor. Layout, fonts, spacing and colours were measured against Valve's own screenshots.
+The Library (game list, game pages, Recent News, Friends and Achievements boxes, SHOW menu, Grid and List views), the Store, the Community pages, the web toolbar and the in-game overlay (Shift+Tab) are restyled to match the "A Brand New Steam" client and its 2014 successor. Layout, fonts, spacing and colours were measured against Valve's own screenshots.
+
+The in-game overlay is rebuilt after Valve's 2010 overlay: clock, return link and game name along the top, Friends, News and Achievements panels, and a Steam taskbar along the bottom. Features the 2010 overlay did not have (Notes, Guides, Controller Settings, Game Recording and so on) sit in a list at the top right. Steam's own Settings window, when opened from the overlay, is left unthemed.
 
 ## Screenshots
 

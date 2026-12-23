@@ -117,6 +117,15 @@
                         "TargetJs":  "steamoldplayer.js"
                     },
                     {
+                        "MatchRegexString":  "^SP Overlay",
+                        "TargetCss":  "overlay2010.css",
+                        "TargetJs":  "overlay2010.js"
+                    },
+                    {
+                        "MatchRegexString":  "^Friends List$",
+                        "TargetCss":  "friends.custom.css"
+                    },
+                    {
                         "MatchRegexString":  "^Steam$",
                         "TargetCss":  "libraryroot.custom.css",
                         "TargetJs":  "libraryroot.custom.js"

@@ -895,3 +895,16 @@ document.addEventListener('scroll', function () {
 	}, true);
 	patch(); patchGrid(); mark();
 })();
+
+/* Steam's own popups that size themselves to their content (the Settings window opened from the in-game overlay) get squashed by this
+   stylesheet: its fill-available heights make the content height depend on the window height, and every refit shrinks the window until it
+   is a 2px line. Those popups are left unthemed. */
+(function () {
+  function check() {
+    if (!document.querySelector('.PopupFullWindow.FitToContent')) return false;
+    document.querySelectorAll('link[href*="libraryroot.custom.css"]').forEach(function (l) { l.disabled = true; });
+    return true;
+  }
+  if (check()) return;
+  var n = 0, iv = setInterval(function () { if (check() || ++n > 40) clearInterval(iv); }, 250);
+})();

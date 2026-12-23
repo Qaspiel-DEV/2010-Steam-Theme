@@ -29,7 +29,7 @@ Layout, fonts, spacing and colours were measured against Valve's own "A Brand Ne
 
 1. Install [Millennium](https://steambrew.app/) and start Steam once.
 2. Download `2010-Steam-Theme.zip` from the [latest release](https://github.com/Qaspiel-DEV/2010-Steam-Theme/releases/latest).
-3. Extract it into `<Steam>\millennium\themes`, so that `<Steam>\millennium\themes\2010-Steam-Theme\skin.json` exists. (Or use Git: `git clone https://github.com/Qaspiel-DEV/2010-Steam-Theme` inside that folder.)
+3. Extract it into `<Steam>\millennium\themes`, so that `<Steam>\millennium\themes\2010-Steam-Theme\skin.json` exists (keep the folder name, the theme loads its files by it). (Or use Git: `git clone https://github.com/Qaspiel-DEV/2010-Steam-Theme` inside that folder.)
 4. In Steam, open Settings > Millennium > Themes, pick **2010 Steam Theme** and restart Steam.
 
 Everything the theme needs is inside that one folder (images, scripts, stylesheets, the 2014 layouts). Nothing else has to be installed.

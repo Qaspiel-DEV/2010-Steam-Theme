@@ -1,181 +1,181 @@
 {
-    "Conditions":  {
-                       "Game page colour base":  {
-                                                     "default":  "yes",
-                                                     "description":  "The dark coloured layer behind the game page art, as in the 2010 library",
-                                                     "values":  {
-                                                                    "yes":  {
-                                                                                "TargetCss":  {
-                                                                                                  "affects":  [
-                                                                                                                  ".*"
-                                                                                                              ],
-                                                                                                  "src":  "options/blank.css"
-                                                                                              }
-                                                                            },
-                                                                    "no":  {
-                                                                               "TargetCss":  {
-                                                                                                 "affects":  [
-                                                                                                                 ".*"
-                                                                                                             ],
-                                                                                                 "src":  "options/nobase.css"
-                                                                                             }
-                                                                           }
-                                                                }
-                                                 },
-                       "2015 Theme":  {
-                                          "default":  "no",
-                                          "description":  "Bluer but still old",
-                                          "values":  {
-                                                         "no":  {
-                                                                    "TargetCss":  {
-                                                                                      "affects":  [
-                                                                                                      ".*"
-                                                                                                  ],
-                                                                                      "src":  "2013steam/vars2013.css"
-                                                                                  }
-                                                                },
-                                                         "yes":  {
-                                                                     "TargetCss":  {
-                                                                                       "affects":  [
-                                                                                                       ".*"
-                                                                                                   ],
-                                                                                       "src":  "2015steam/vars2015.css"
-                                                                                   }
-                                                                 }
-                                                     }
-                                      }
-                   },
-    "Configuration":  [
-                          {
-                              "Name":  "2015 Theme",
-                              "ToolTip":  "Bluer but still old",
-                              "Type":  "CheckBox",
-                              "Value":  false
-                          },
-                          {
-                              "Name":  "Game page colour base",
-                              "ToolTip":  "The dark coloured layer behind the game page art",
-                              "Type":  "CheckBox",
-                              "Value":  true
-                          }
-                      ],
-    "Patches":  [
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "storesearch2010.js"
-                    },
-                    {
-                        "MatchRegexString":  "Supernav$",
-                        "TargetCss":  "supernav2014.css"
-                    },
-                    {
-                        "MatchRegexString":  "Supernav$",
-                        "TargetJs":  "supernav_items.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "storehdr2011.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "storehome2011.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "storeagecheck2010.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "storewish2014.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "storerec2014.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "storedlc2010.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "storepromo2010.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "communityprof2014.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "comm2014lib.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "communitygames2014.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "TargetJs":  "steamoldplayer.js"
-                    },
-                    {
-                        "MatchRegexString":  "^SP Overlay",
-                        "TargetCss":  "overlay2010.css",
-                        "TargetJs":  "overlay2010.js"
-                    },
-                    {
-                        "MatchRegexString":  "^Friends List$",
-                        "TargetCss":  "friends.custom.css"
-                    },
-                    {
-                        "MatchRegexString":  "^Steam$",
-                        "TargetCss":  "libraryroot.custom.css",
-                        "TargetJs":  "libraryroot.custom.js"
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "Statement":  [
-                                          {
-                                              "Equals":  true,
-                                              "False":  {
-                                                            "TargetCss":  "2013steam/vars2013.css"
-                                                        },
-                                              "If":  "2015 Theme",
-                                              "True":  {
-                                                           "TargetCss":  "2015steam/vars2015.css"
-                                                       }
-                                          }
-                                      ]
-                    },
-                    {
-                        "MatchRegexString":  ".*",
-                        "Statement":  [
-                                          {
-                                              "Equals":  true,
-                                              "If":  "Game page colour base",
-                                              "True":  {
-                                                           "TargetCss":  "options/blank.css"
-                                                       },
-                                              "False":  {
-                                                            "TargetCss":  "options/nobase.css"
-                                                        }
-                                          }
-                                      ]
+    "Conditions": {
+        "Game page colour base": {
+            "default": "yes",
+            "description": "The dark coloured layer behind the game page art, as in the 2010 library",
+            "values": {
+                "yes": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/blank.css"
                     }
-                ],
-    "Steam-WebKit":  "webkit.css",
-    "UseDefaultPatches":  true,
-    "author":  "Qaspiel-DEV",
-    "description":  "Steam as it looked in 2010-2014: the old library, store and community, rebuilt on today\u0027s client. Based on Classic Steam Library by naii_.",
-    "github":  {
-                   "owner":  "Qaspiel-DEV",
-                   "repo_name":  "2010-Steam-Theme"
-               },
-    "header_image":  "https://raw.githubusercontent.com/Qaspiel-DEV/2010-Steam-Theme/main/preview.png",
-    "name":  "2010 Steam Theme",
-    "source":  "https://github.com/Qaspiel-DEV/2010-Steam-Theme",
-    "splash_image":  "https://raw.githubusercontent.com/Qaspiel-DEV/2010-Steam-Theme/main/preview.png",
-    "tags":  [
-                 "Dark",
-                 "Classic"
-             ],
-    "version":  "2.0"
+                },
+                "no": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/nobase.css"
+                    }
+                }
+            }
+        },
+        "2015 Theme": {
+            "default": "no",
+            "description": "Bluer but still old",
+            "values": {
+                "no": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "2013steam/vars2013.css"
+                    }
+                },
+                "yes": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "2015steam/vars2015.css"
+                    }
+                }
+            }
+        }
+    },
+    "Configuration": [
+        {
+            "Name": "2015 Theme",
+            "ToolTip": "Bluer but still old",
+            "Type": "CheckBox",
+            "Value": false
+        },
+        {
+            "Name": "Game page colour base",
+            "ToolTip": "The dark coloured layer behind the game page art",
+            "Type": "CheckBox",
+            "Value": true
+        }
+    ],
+    "Patches": [
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "storesearch2010.js"
+        },
+        {
+            "MatchRegexString": "Supernav$",
+            "TargetCss": "supernav2014.css"
+        },
+        {
+            "MatchRegexString": "Supernav$",
+            "TargetJs": "supernav_items.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "storehdr2011.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "storehome2011.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "storeagecheck2010.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "storewish2014.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "storerec2014.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "storedlc2010.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "storepromo2010.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "communityprof2014.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "comm2014lib.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "communitygames2014.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "TargetJs": "steamoldplayer.js"
+        },
+        {
+            "MatchRegexString": "^SP Overlay",
+            "TargetCss": "overlay2010.css",
+            "TargetJs": "overlay2010.js"
+        },
+        {
+            "MatchRegexString": "^Friends List$",
+            "TargetCss": "friends.custom.css"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "libraryroot.custom.css",
+            "TargetJs": "libraryroot.custom.js"
+        },
+        {
+            "MatchRegexString": ".*",
+            "Statement": [
+                {
+                    "Equals": true,
+                    "False": {
+                        "TargetCss": "2013steam/vars2013.css"
+                    },
+                    "If": "2015 Theme",
+                    "True": {
+                        "TargetCss": "2015steam/vars2015.css"
+                    }
+                }
+            ]
+        },
+        {
+            "MatchRegexString": ".*",
+            "Statement": [
+                {
+                    "Equals": true,
+                    "If": "Game page colour base",
+                    "True": {
+                        "TargetCss": "options/blank.css"
+                    },
+                    "False": {
+                        "TargetCss": "options/nobase.css"
+                    }
+                }
+            ]
+        }
+    ],
+    "Steam-WebKit": "webkit.css",
+    "UseDefaultPatches": true,
+    "author": "Qaspiel-DEV",
+    "description": "Steam as it looked in 2010-2014: the old library, game pages, store, community, profile pages, in-game overlay and screenshot manager, rebuilt on today's client. Based on Classic Steam Library by naii_.",
+    "github": {
+        "owner": "Qaspiel-DEV",
+        "repo_name": "2010-Steam-Theme"
+    },
+    "header_image": "https://raw.githubusercontent.com/Qaspiel-DEV/2010-Steam-Theme/main/preview.png",
+    "name": "2010 Steam Theme",
+    "source": "https://github.com/Qaspiel-DEV/2010-Steam-Theme",
+    "splash_image": "https://raw.githubusercontent.com/Qaspiel-DEV/2010-Steam-Theme/main/preview.png",
+    "tags": [
+        "Dark",
+        "Classic"
+    ],
+    "version": "2.3"
 }

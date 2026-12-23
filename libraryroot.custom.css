@@ -4422,3 +4422,52 @@ html[data-st11icons="off"] #st11view .st11ph.g .fr { display: none !important; }
 .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44-._9qK8flCJvd4-[data-st11t] .xVHV9pm5WhU- { display: none !important; }
 .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44-._9qK8flCJvd4-[data-st11t] > div.Panel[data-st11n] { margin: 0 3px 0 0 !important; width: auto !important; }
 .Aq5NYlWgszU-.xs-pwV5Sklo- .NSmu54j2n44-._9qK8flCJvd4-[data-st11t] > div.Panel[data-st11n]::after { margin-left: 0 !important; }
+
+/* Set Categories... and the category entries: 12px like the LINKS entries (they were on the shared 14px button text rule) */
+.YK98R-ezaSU-::after, ._0kKrRYVxhoM- { font-size: 12px !important; }
+/* Workshop box: the container was capped at 28px, but its button has the same 15px margin above and below as the other boxes' buttons, so it hung out of the box and was cut off */
+.HXrEg6CEJKI- .pU8HUlKWkIs- { max-height: none !important; height: auto !important; }
+/* small achievement icons: the 44px frame art has its opening at x6-37, y7-37 (32 by 31 px), drawn at native size; the icon fills the opening, centred in it */
+.H8XUB95CsZU- > ._5Hx3QdjAWRs- > .dc7pWlMQLmU- { background-image: none !important; overflow: hidden !important; }
+.H8XUB95CsZU- > ._5Hx3QdjAWRs- > .dc7pWlMQLmU-::after { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 44px; background: url("images/achievementbg.png") no-repeat 0 0 / 44px 44px; z-index: 3; pointer-events: none; }
+/* the icon runs 4px under the frame ring (the frame is drawn above it), so no gap shows between icon and frame */
+.H8XUB95CsZU- > ._5Hx3QdjAWRs- > .dc7pWlMQLmU- img.CK7wluN09Eo- { left: 3px !important; top: 3px !important; width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; min-height: 38px !important; max-height: 38px !important; }
+.H8XUB95CsZU- > ._5Hx3QdjAWRs- > .dc7pWlMQLmU- { width: 44px !important; height: 44px !important; }
+
+/* View All Achievements window (a modal in the library): the modern blue-grey colour tokens replaced by the theme's warm greys, square corners, the theme's button look */
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) {
+	--color-greyneutral-1: #0F0E0D; --color-greyneutral-2: #151413; --color-greyneutral-3: #1A1918; --color-greyneutral-4: #171614; --color-greyneutral-5: #23211F; --color-greyneutral-6: #2B2927;
+	--color-greyneutral-7: #353331; --color-greyneutral-8: #4A4846; --color-greyneutral-9: #5C5956; --color-greyneutral-10: #737170; --color-greyneutral-11: #8E8C89; --color-greyneutral-12: #B5B3B0;
+	--color-text-light-title: #D1CFCD; --color-text-light-subtitle: #D1CFCD; --color-text-light-body: #A6A4A1; --color-text-light-description: #A6A4A1; --color-text-light-note: #737170;
+	--bg-highlight-color: #4A4846; --badge-border-color: #4A4846;
+	border-radius: 0 !important; background-color: #171614 !important;
+}
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .HEEsuypcul0- { background-color: rgba(0,0,0,0.35) !important; }
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .Syca5vmthuQ- { background-color: rgba(34,32,30,0.9) !important; }
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .BfBoDdNJ2hc-.rC6xro2ZWbk-._1-rWRVfT3WY- { border-radius: 3px !important; }
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .BfBoDdNJ2hc-.rC6xro2ZWbk-._1-rWRVfT3WY- { background: linear-gradient(#5C5956, #4A4846) !important; }
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .BfBoDdNJ2hc-.rC6xro2ZWbk-._1-rWRVfT3WY-:hover { background: linear-gradient(#6A6764, #555250) !important; }
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .Ehgs1xAPJUY- { background-color: #4A4846 !important; }
+.gXgENsjUNSk- { border-radius: 3px !important; background: #4A4846 !important; border-color: #5C5956 !important; }
+
+/* View All Achievements: section headings in the theme's heading colour and size; icons in the same achievementbg frame as the game page (36px icon under the 44px frame ring) */
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .JI70sNXU-F0- > span.onLSYXBtvEU- { color: var(--HeaderColor) !important; font-size: 15px !important; font-weight: 700 !important; text-transform: uppercase; }
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .n3QOEQoEiGo- .dc7pWlMQLmU- { position: relative !important; width: 44px !important; height: 44px !important; margin: 5px !important; overflow: hidden !important; background: none !important; }
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .n3QOEQoEiGo- .dc7pWlMQLmU-::after { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 44px; background: url("images/achievementbg.png") no-repeat 0 0 / 44px 44px; z-index: 3; pointer-events: none; }
+.zzZHPq5ySQ8-:has(.HEEsuypcul0-) .n3QOEQoEiGo- img { position: absolute !important; left: 3px !important; top: 3px !important; width: 38px !important; height: 38px !important; border: 0 !important; border-radius: 0 !important; }
+
+/* Recordings & Screenshots window (2014 screenshotmanager.layout: wrap panel with the dialog gradient and a 1px grey frame, black thumbnails 1px black border, light-blue (139,185,224) border when selected) */
+.ClipManager .eUcR1aVoP0g- { background: linear-gradient(#2B2927, #151413 90%) !important; border-top: 1px solid #4A4846; }
+.ClipManager .I798kUujCM0- { box-sizing: border-box !important; padding: 4px !important; }
+.ClipManager .I798kUujCM0- ._9252NGp0Yxo- { background: #000 !important; border: 1px solid #000 !important; box-sizing: border-box !important; }
+.ClipManager .I798kUujCM0-:hover ._9252NGp0Yxo- { border-color: #5C5956 !important; }
+.ClipManager img.aNhCjdPCVKM- { background: #000 !important; }
+/* screenshot viewer: black picture area, the previous/next arrows in the theme's button grey, a dark strip under the picture with the date line */
+.ClipManager .OpenedItemContainer .rdt9mr0PWec- { background: #000 !important; }
+.ClipManager .OpenedItemContainer .gechLbNbAAs- { background: linear-gradient(#5C5956, #4A4846) !important; border-radius: 3px !important; border: 1px solid #1A1918; box-sizing: border-box; }
+.ClipManager .OpenedItemContainer .gechLbNbAAs-:hover { background: linear-gradient(#6A6764, #555250) !important; }
+.ClipManager .OpenedItemContainer .gechLbNbAAs- ._1qch76qhNrk- { color: #D1CFCD !important; }
+.ClipManager .OpenedItemContainer .nCoYldoFN5w- { background: linear-gradient(#2B2927, #151413) !important; border-top: 1px solid #4A4846; }
+.ClipManager .OpenedItemContainer .Kgb16ZWWDP0- { color: #D1CFCD !important; text-transform: uppercase; font-size: 12px !important; }
+.ClipManager .OpenedItemContainer ._4BOCkN2EgH0- { background: linear-gradient(#3B3937, #2B2927); border-bottom: 1px solid #1A1918; }
+.ClipManager .I798kUujCM0- ._9252NGp0Yxo- img.aNhCjdPCVKM- { width: 100% !important; height: 100% !important; object-fit: cover !important; }

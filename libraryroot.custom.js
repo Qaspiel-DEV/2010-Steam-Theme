@@ -651,7 +651,19 @@ document.addEventListener('scroll', function () {
 		var sp = box.querySelector('.XBJQJ9hzHpI- > span'), tn = sp && sp.firstChild;
 		if (tn && tn.nodeType === 3 && /You've unlocked/.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace("You've unlocked", 'You have unlocked');
 		setT(box.querySelector('.H8XUB95CsZU- > .mMpcOlH36Rc-'), 'Locked achievements');
-		setT([].filter.call(host.children, function (c) { return c.tagName === 'BUTTON'; })[0], 'View All Achievements');
+		var vb = [].filter.call(host.children, function (c) { return c.tagName === 'BUTTON'; })[0];
+		setT(vb, 'View All Achievements');
+		// the 2010 button opened the community stats page (rebuilt by communityachieve2012.js), not today's modal
+		if (vb && !vb.__st11ach) {
+			vb.__st11ach = 1;
+			vb.addEventListener('click', function (e) {
+				var im = null, p = vb; while (p && !(im = p.querySelector('img[src*="/achievements/"]'))) p = p.parentElement; var m = im && /\/achievements\/(\d+)\//.exec(im.src);
+				var sc; try { sc = (window.opener || window).SteamClient; } catch (x) { }
+				if (!m || !sc || !sc.URL || !sc.URL.ExecuteSteamURL) return;
+				e.preventDefault(); e.stopImmediatePropagation();
+				sc.URL.ExecuteSteamURL('steam://openurl/https://steamcommunity.com/my/achievements/' + m[1]);
+			}, true);
+		}
 	}
 	// Steam draws only 4 screenshot thumbnails in this box; the full list is read from the client (SteamClient.Screenshots, newest first) so the row can hold as many as fit
 	var SHOTS = { all: null, at: 0, busy: false };
@@ -667,6 +679,28 @@ document.addEventListener('scroll', function () {
 		var host = box.querySelector('._7Ul8rpgfZss-'); if (!host) return;
 		var btn = [].filter.call(host.children, function (c) { return c.tagName === 'BUTTON'; })[0], m = btn && /(\d+)\s+recordings?\s+and\s+screenshots?|(\d+)/i.exec(btn.textContent), count = m ? +(m[1] || m[2]) : 0;
 		var grid = host.querySelector('._0aqDBuJsqt4-'); setT(btn, 'View screenshot library');
+		// with no screenshots yet Steam shows "Change My Screenshot Key" (opens Settings) in this place; the relabelled button opens the screenshot library like the others
+		// whichever button it is, tell the screenshot window which game's page it was pressed on (it then shows that game instead of All games);
+		// one capture listener on the window, because Steam handles this button's click before a listener on the button itself would see it
+		if (!window.__st11ssL) {
+			window.__st11ssL = 1;
+			['pointerdown', 'mousedown', 'click'].forEach(function (ev) {
+				window.addEventListener(ev, function (e) {
+					var t = e.target, b = t && t.closest && t.closest('button[data-st11t="View screenshot library"]'); if (!b) return;
+					var m, op = window.opener || window; try { m = /\/library\/app\/(\d+)/.exec(op.MainWindowBrowserManager.m_history.location.pathname || ''); } catch (x) { }
+					if (m) try { op.__st11ssReq = { app: +m[1], t: Date.now() }; } catch (x) { }
+				}, true);
+			});
+		}
+		if (btn && !btn.__st11lib && /screenshot key/i.test(btn.textContent)) {
+			btn.__st11lib = 1;
+			btn.addEventListener('click', function (e) {
+				var sc; try { sc = (window.opener || window).SteamClient; } catch (x) { }
+				if (!sc || !sc.URL || !sc.URL.ExecuteSteamURL) return;
+				e.preventDefault(); e.stopImmediatePropagation();
+				sc.URL.ExecuteSteamURL('steam://open/screenshots');
+			}, true);
+		}
 		var more = host.querySelector('.st11smore');
 		if (!grid) { if (more) more.remove(); return; }
 		loadShots();
@@ -907,4 +941,13 @@ document.addEventListener('scroll', function () {
   }
   if (check()) return;
   var n = 0, iv = setInterval(function () { if (check() || ++n > 40) clearInterval(iv); }, 250);
+})();
+
+/* Screenshot manager window: the 2014 layout lives in screenshots2010.css / screenshots2010.js (loaded here because every library window gets this file;
+   the script only does anything in the window titled Recordings & Screenshots) */
+(function () {
+  var B = 'https://millennium.host/v1/themes/2010-Steam-Theme/';
+  if (document.getElementById('st11ssjs')) return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = B + 'screenshots2010.css'; l.id = 'st11sscssl'; (document.head || document.documentElement).appendChild(l);
+  var s = document.createElement('script'); s.src = B + 'screenshots2010.js'; s.id = 'st11ssjs'; (document.head || document.documentElement).appendChild(s);
 })();

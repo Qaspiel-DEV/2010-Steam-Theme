@@ -1,9 +1,9 @@
 {
     "name": "2010 Steam Theme",
-    "author": "naii_",
+    "author": "Qaspiel-DEV",
     "target": "Desktop",
-    "version": "1.1",
-    "description": "Returns the Steam library to it's 2010-era look with CSS tweaks instead of reverting it.",
+    "version": "2.3",
+    "description": "Steam as it looked in 2010-2014, rebuilt on today's client. Based on Classic Steam Library by naii_.",
     "manifest_version": 9,
     "tabs": {
         "library": ["Steam|SteamLibraryWindow", "desktopoverlay", "desktopcontextmenu"],

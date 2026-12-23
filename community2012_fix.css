@@ -1178,3 +1178,12 @@ div.quicklistselect div.option img, div.quicklistselect_options div.option img {
 #guides_content_ctn #AppHubSearch .searchTextContainer { position: relative; top: 0; height: 32px; margin: 0 0 8px; }
 
 .apphub_GetMoreContent, .apphub_GetMoreContentWait { text-align: center; }
+
+/* the Follow button sits in the filter bar (it was drawn below it, partly behind the first post) */
+.apphub_SectionFilter .apphub_FollowGame { position: absolute; right: 10px; top: 14px; width: auto; height: auto; padding-right: 0; }
+
+/* the Artwork "Upload Your Artwork" button matches the Videos and Screenshots header buttons (30px, 12px text) */
+.apphub_UploadImageLink a.btn_medium { height: 30px; line-height: 30px; }
+.apphub_UploadImageLink a.btn_medium > span { font-size: 12px; line-height: 30px; padding: 0 14px; height: 28px; }
+.apphub_UploadImageLink a.btn_medium { background: linear-gradient(#57749E 5%, #364963 95%); border-radius: 3px; padding: 0; }
+.apphub_UploadImageLink a.btn_medium > span { background: none; color: #fff; font-weight: 400; }

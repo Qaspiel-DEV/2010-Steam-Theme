@@ -215,6 +215,8 @@
       go();
     }
     defSize();
+    // no browser context menu in this window (the caption box keeps it for copy and paste)
+    document.addEventListener('contextmenu', function (e) { if (!(e.target && e.target.closest && e.target.closest('textarea, input'))) e.preventDefault(); }, true);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) defSize(); });
     load();
     setInterval(function () { if (applyReq()) { render(); defSize(); } }, 300);

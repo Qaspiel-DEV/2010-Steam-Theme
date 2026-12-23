@@ -3,6 +3,39 @@
 (function () {
   if (window.__hub12) return;
   if (!/(^|\.)steamcommunity\.com$/.test(location.hostname)) return;
+  // Community front page ("Community Activity"): today's page is Valve's own legacy markup; the tabs, footer and a few words are put back as the August 2013 page had them
+  if (/(^|\.)steamcommunity\.com$/.test(location.hostname) && location.pathname === '/' && !window.__hub12home) {
+    window.__hub12home = 1;
+    (function () {
+      var IMGH = 'https://millennium.host/v1/themes/2010-Steam-Theme/img2011/hub12/';
+      var css = '#hub12homeftr{position:relative;width:948px;height:58px;margin:34px auto 24px;background:#1d1d1e url(' + IMGH + 'skin_1/footerBG.gif);border:1px solid #000;box-sizing:border-box;text-align:left;font:11px/14px Arial,Helvetica,sans-serif;color:#8F98A0}'
+        + '#hub12homeftr img{position:absolute;left:16px;top:14px;width:94px;height:26px}#hub12homeftr .t{position:absolute;left:123px;top:8px;right:10px}#hub12homeftr a{color:#8F98A0;text-decoration:underline}#hub12homeftr .l{display:block;margin-top:6px}'
+        + 'div.compact#footer,.responsive_optin_link{display:none!important}'
+        + '.hub12sortnote{margin-left:14px;font-size:12px;color:#8f98a0}.community_home_subtitle{display:none!important}.community_home_tabs .apphub_sectionTabs{display:flex;align-items:flex-end;margin:0;padding:0 0 0 10px;height:30px;border-bottom:5px solid #364963;box-sizing:content-box}.community_home_tabs .apphub_sectionTab{display:block;float:none;height:26px;line-height:26px;margin:4px 0 0 5px;padding:0 12px;border-radius:2px 2px 0 0;background:#3A3A3A;color:#dadada;font-size:14px;text-decoration:none}.community_home_tabs .apphub_sectionTab span{padding:0;background:none;border:0;color:inherit;line-height:26px;height:auto;font-size:14px;text-decoration:none}.community_home_tabs .apphub_sectionTab:hover{background:#454545}.community_home_tabs .apphub_sectionTab.active,.community_home_tabs .apphub_sectionTab.active:hover{background:linear-gradient(#57749E 5%,#364963 95%)}.community_home_tabs .apphub_sectionTabsHR{display:none}.community_home_tabs .apphub_sectionTab,.community_home_tabs .apphub_sectionTab.active{border:0!important;box-shadow:none}';
+      function once() {
+        var tabs = document.querySelectorAll('.community_home_tabs .apphub_sectionTab');
+        if (!tabs.length) return false;
+        if (!document.getElementById('hub12homecss')) { var st = document.createElement('style'); st.id = 'hub12homecss'; st.textContent = css; document.head.appendChild(st); }
+        [].forEach.call(tabs, function (t) { var n = (t.textContent || '').trim(); if (n === 'Broadcasts' || n === 'Reviews') t.style.display = 'none'; });
+        var so = document.querySelector('.community_home_sort_options');
+        if (so && !so.querySelector('.hub12sortnote')) {
+          var sb = so.querySelector('.community_home_sort_buttons'); var sp = document.createElement('span'); sp.className = 'hub12sortnote'; sp.textContent = 'Community and official content for all games and software on Steam.';
+          (sb || so).appendChild(sp);
+          if (sb && sb.firstChild && sb.firstChild.nodeType === 3 && /Viewing:?\s*$/.test(sb.firstChild.nodeValue) === false) { /* label text node left as Steam draws it */ }
+        }
+        [].forEach.call(document.querySelectorAll('.community_home_search_title'), function (e) { var s = (e.textContent || '').trim(); if (/^Find (hubs|people)$/i.test(s)) e.textContent = s + ':'; });
+        if (!document.getElementById('hub12homeftr')) {
+          var f = document.createElement('div'); f.id = 'hub12homeftr';
+          f.innerHTML = '<img src="' + IMGH + 'skin_1/footerLogo_valve.png"><div class="t">&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.<br>Some geospatial data on this website is provided by <a href="http://www.geonames.org" target="_blank">geonames.org</a>.'
+            + '<span class="l"><a href="http://store.steampowered.com/privacy_agreement/" target="_blank">Privacy Policy</a> | <a href="http://www.valvesoftware.com/legal.htm" target="_blank">Legal</a> | <a href="http://store.steampowered.com/subscriber_agreement/" target="_blank">Steam Subscriber Agreement</a></span></div>';
+          var ft = document.getElementById('footer'); (ft && ft.parentNode ? ft.parentNode : document.body).appendChild(f);
+        }
+        return true;
+      }
+      var n = 0, iv = setInterval(function () { once(); if (++n > 60) clearInterval(iv); }, 500);
+      new MutationObserver(function () { once(); }).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  }
   if (!/^\/(app\/\d+|workshop|sharedfiles|discussions|games)(\/|$)/.test(location.pathname)) return;
   window.__hub12 = 1;
   if (/^\/(workshop\/(browse|about)\/?|app\/\d+\/workshop\/?)$/.test(location.pathname)) { var ws = document.createElement('script'); ws.src = 'https://millennium.host/v1/themes/2010-Steam-Theme/communityworkshop2012.js'; (document.head || document.documentElement).appendChild(ws); }

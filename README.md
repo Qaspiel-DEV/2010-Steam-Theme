@@ -24,6 +24,8 @@ Layout, fonts, spacing and colours were measured against Valve's own "A Brand Ne
 ![Grid view](docs/screenshots/grid.png)
 ![Store](docs/screenshots/store.png)
 ![Community](docs/screenshots/community.png)
+![In-game overlay](docs/screenshots/overlay.png)
+![Screenshot manager](docs/screenshots/screenshot-manager.png)
 
 ## Install
 

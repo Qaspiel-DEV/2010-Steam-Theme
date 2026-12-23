@@ -1001,7 +1001,10 @@ document.addEventListener('scroll', function () {
   if (window.__st11sm) return; window.__st11sm = 1;
   function chk() {
     var h = document.querySelector('.d6lC1DgobB8-');
-    document.documentElement.classList.toggle('st11small', !!h && !h.querySelector('.AvYYV-KXj-0-'));
+    var sm = !!h && !h.querySelector('.AvYYV-KXj-0-');
+    document.documentElement.classList.toggle('st11small', sm);
+    // the narrowest Small Mode window is the 300px the layout is made for (Steam allows 230); the big window keeps its own 1010 x 600
+    if (h && window.__st11smw !== sm) { window.__st11smw = sm; try { window.SteamClient.Window.SetMinSize(sm ? 300 : 1010, sm ? 100 : 600); } catch (e) { } }
   }
   setInterval(chk, 400); chk();
 })();

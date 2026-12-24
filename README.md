@@ -1,5 +1,8 @@
 # 2010 Steam Theme
 
+> **This project has moved.** It is now an optional skin (`2010steam/`) of [Classic Steam Library](https://github.com/eyedine2/Classic-Steam-Library), proposed in [pull request #62](https://github.com/eyedine2/Classic-Steam-Library/pull/62). This repository is archived and kept for reference and for the release downloads.
+
+
 Steam as it looked from 2010 to 2014, rebuilt on top of today's Steam client. A theme for [Millennium](https://steambrew.app/).
 
 Layout, fonts, spacing and colours were measured against Valve's own "A Brand New Steam" screenshots and the 2014 client's layout files.
